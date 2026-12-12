@@ -336,3 +336,105 @@ artistVideoResearch["Pablo Picasso"].push({title:"藝術家的生涯不能等同
 [["Jacob Cornelisz van Oostsanen","工作坊、版畫與圖像流通","荷蘭國家博物館指出，他的木刻使宗教圖像得以大量印製、流傳；約1512年揚・范・斯科雷爾進入其工作坊。這是有文獻支持的師承線索。工作坊亦意味作品可能由助手共同完成：該館原先視為早期自畫像的肖像，經比較研究後改歸工作坊。本展受難畫可由多人物敘事、版畫式線條和圖像流通切入，但不能因此認定特定木刻就是本展原畫的直接原型。",[["Rijksmuseum｜藝術家與木刻","https://www.rijksmuseum.nl/en/stories/dutch-masters/story/jacob-cornelisz-oostsanen-10"],["Rijksmuseum｜肖像歸屬研究","https://www.rijksmuseum.nl/en/collection/object/Portrait-of-Jacob-Cornelisz-van-Oostsanen--a4cb22ad2b3d04e3b84be97f1373363a?tab=catalogue"]]],["Master of the Magdalene Legend","宮廷肖像與聖徒身分的重疊","大都會藝術博物館的尼德蘭畫作修改研究指出，奧地利的瑪格麗特曾以抹大拉馬利亞的形象被描繪，另有以聖徒身分呈現她和王子的文獻紀錄。這說明王室人物肖像可同時運用宗教象徵與政治身分，而不是所有宗教人物都必然描繪某位歷史聖徒。本展瑪格麗特肖像的屬性須依本展實物確認；慕尼黑所藏約1510–20年作品是另一件研究參照，不能混稱同一原作。",[["The Met｜早期尼德蘭畫作與圖像修改","https://www.metmuseum.org/essays/intentional-alterations-of-early-netherlandish-painting"]]],["Jacopo Tintoretto","從米開朗基羅雕塑研究立體與光線","大都會收藏丁托列托對米開朗基羅《晝》的素描研究，強烈明暗顯示他透過光照與雕塑模型觀察身體體積。這是有作品支持的古典雕塑研究線索，而非據畫風推定直接師徒。比較本展樞機主教肖像時，留意臉和雙手的立體塑形、衣袍與暗背景的界線；大型宗教畫則可將相同的明暗能力用在複雜人物動勢上。",[["The Met｜Study after Michelangelo’s Giorno","https://www.metmuseum.org/art/collection/search/340881"]]],["Artist of the Bruges School","女先知肖像與題名的證據","蘇富比2025年作品紀錄將《Portrait of a Noblewoman as a Sibyl》歸為約1520–1530年布魯日畫派。此為題名與年代的比對來源，不等同具名作者的傳記，也不單憑同名認定收藏流轉完全一致。閱讀本展時，應辨認書籍、服飾和姿態如何組合出女先知身分，並保留人物身分及工作坊歸屬的不確定性。",[["Sotheby’s｜布魯日畫派女先知肖像紀錄","https://www.sothebys.com/en/buy/auction/2025/master-paintings/portrait-of-a-noblewoman-as-a-sibyl"]]],["Auguste Rodin","殘缺不是未完成的同義詞","羅丹美術館收藏《伊麗絲，眾神的信使》，其無頭、缺一臂及張開的腿形成不尋常的構圖。把觀察重心放在關節、肢體方向與負空間，可見片段也有獨立的形式完整性。研究同題雕塑時應注意尺寸、鑄造年代及版本，不以館藏的鑄造資訊替代本展大型習作。與查爾斯・雷的精密金屬表面對照，可以檢驗雕塑如何透過不同材質處理身體存在。",[["Musée Rodin｜伊麗絲館藏","https://www.musee-rodin.fr/en/musee/collections/oeuvres/iris-messenger-gods"],["Musée Rodin｜作品形態說明","https://boutique.musee-rodin.fr/en/small-sculpture-reproductions/97-iris-messagere-des-dieux-rodin"]]],["Lucian Freud","素描、油畫與培根的雙向肖像","培根作品基金會記載佛洛伊德曾畫數件培根素描，1952年完成其油畫肖像，1956年開始的另一件未完成。英國國家肖像館2026年《Drawing into Painting》研究展則將素描與繪畫置於同一創作脈絡，館藏檔案包含大量素描簿。這些資料讓本展兩件培根素描不再只是名人紀念：線條可以作為獨立研究，與油畫的肉身質地相互參照。培根也描繪佛洛伊德，雙向肖像呈現同儕交流而非師生關係。",[["Francis Bacon｜Lucian Freud","https://www.francis-bacon.com/life/family-friends-sitters/lucian-freud"],["NPG｜Drawing into Painting","https://www.npg.org.uk/whatson/exhibitions/2026/lucian-freud-drawing-into-painting"],["NPG｜培根描繪佛洛伊德的三聯畫","https://www.npg.org.uk/collections/search/portrait/mw309241/Lucian-Freud-Three-Studies-for-Portrait-of-Lucian-Freud?LinkID=mp00202&rNo=0&role=art"]]],["Cy Twombly","環線是書寫還是繪畫？","洛杉磯當代藝術博物館1967年《無題》屬黑板系列，以灰色畫布上的白色蠟筆環線喚起教室書寫。形式既規律又存在手勢差異，挑戰把單一筆觸理解成藝術家獨特簽名的慣例。回到本展環線素描，觀察線條如何折返、交疊與停頓；不必將每一筆讀成字母，也不能未核對年代便將本展兩件作品直接歸入黑板系列。",[["MOCA｜1967年無題","https://www.moca.org/collection/work/untitled"],["SFMOMA｜書寫與畫面尺度","https://fisher.access.sfmoma.org/406/"]]],["Georg Baselitz","1969年：倒置作為創作而非裝裱","大都會的《Pivotal Turn》研究展指出1969年一系列倒置肖像以倒轉的快照為素材，目的之一是削弱敘事、人物表情對觀看的支配，讓繪畫表面取得自主性。《Portrait of Elke I》是明確例子。回到本展吃橘子的人與伊戈兒，應比較人物、動物在倒置時如何延後辨識，以及筆觸、形體重心是否仍可建立構圖。網站旋轉只是觀看實驗，不表示畫家先畫正向作品再將畫布倒掛。另據美術館紀錄，藝術家於2026年4月30日逝世。",[["The Met｜Pivotal Turn","https://www.metmuseum.org/exhibitions/listings/2021/georg-baselitz-pivotal-turn"],["The Met｜Portrait of Elke I","https://www.metmuseum.org/art/collection/search/844405"],["AGSA｜生卒資料","https://www.agsa.sa.gov.au/collection-publications/collection/creators/georg-baselitz/2944/"]]],["Marlene Dumas","影像的負擔：從照片到顏料","2014–2015年在阿姆斯特丹、倫敦及巴塞爾舉辦的《The Image as Burden》回顧展涵蓋藝術家對既有影像的繪畫研究。從照片進入畫面時，人物可能保留辨認線索，卻因色調、邊界與顏料改變而產生不同觀看距離。本展年輕男孩們適合從群像的姿勢、輪廓及相互間隔理解；與里希特並讀，可比較兩人如何加工攝影，而不將流動顏料與模糊一概視為相同技法。",[["Marlene Dumas｜回顧展","https://www.marlenedumas.nl/image-burden/"],["Rijksmuseum｜展覽圖錄紀錄","https://www.rijksmuseum.nl/en/collection/publication/Marlene-Dumas-the-image-as-burden--b9a52db1914832cd941b648a0bf2431c"]]],["Thomas Schütte","模型如何成為紀念碑","MoMA的《United Enemies I》館藏研究記錄早期小型人物模型先出現在建築環境中，後置於玻璃罩內；約二十年後，他又以超過十倍的尺度將題材轉為青銅雕塑。1998年《Stahlfrau Nr. 1》亦從小型陶瓷研究轉化為大型側臥人物。本展青銅女子與魯夫影像的並置，可從物質、尺度及人體變形研究，但不可將鋼製女子的材質或年代套用至青銅第七號。",[["MoMA｜United Enemies I","https://www.moma.org/collection/works/174098"],["MoMA｜Stahlfrau Nr. 1","https://www.moma.org/collection/works/215028"]]],["Jeff Koons","五種色彩版本與觀眾的倒影","惠特尼美術館研究確認《氣球狗》（1994–2000）屬Celebration系列，製作五種不同顏色版本。黃色版是本展紅色版的同系列參照，不是本展原作。比較時可先固定形體，再看反射顏色如何改變環境光、倒影與觀看感受。看似暫時充氣的物件以耐久工業材料製成，光澤與尺度使熟悉玩具成為新的物質經驗。",[["Whitney｜Celebration系列與五個版本","https://whitney.org/education/schools-educators/k-12/teaching-materials/teacher-guides/jeff-koons"],["Whitney｜昆斯談黃色氣球狗","https://whitney.org/media/155"]]],["Maurizio Cattelan","展示結構本身也是作品","古根漢2011年《All》回顧展將大量作品懸吊於中庭，改變傳統按年代及展牆安排的閱讀方式。這個實例有助理解卡特蘭如何使用展示制度：作品的位置、支架、尺度與觀眾關係不只是外在裝飾。回到本展運輸架中的宗教形象、玻璃容器中的人物及石蛋，應分別辨認物件原有用途與展場配置如何製造矛盾；不能只以惡作劇概括藝術家的方法。",[["Guggenheim｜All 回顧展","https://www.guggenheim.org/exhibition/maurizio-cattelan-all"],["Guggenheim｜藝術家研究","https://www.guggenheim.org/artwork/artist/maurizio-cattelan"]]],["Danh Vo","自由女神像的片段與全球流通","古根漢的藝術家訪談說明《We the People》（2011–16）按自由女神像原尺寸製造銅質部件，但並不組裝成完整雕像，而讓片段分散各地。另一件《Untitled》的訪談談到將前現代雕塑的片段與現代運輸規則並置。這兩件作品讓本展2020年無題的殘缺宗教形象更容易理解：材料與流通方式能改變文化物件的意義，但不代表本展雕像使用了同樣的切割或運輸方法。",[["Guggenheim｜We the People 藝術家訪談","https://www.guggenheim.org/audio/track/we-the-people-detail-by-danh-vo"],["Guggenheim｜Untitled 藝術家訪談","https://www.guggenheim.org/audio/track/untitled-by-danh-vo"]]]].forEach(([en,title,body,sources])=>{(artistVideoResearch[en]??=[]).push({title,body,status:"館藏、原作者訪談或作品紀錄；與本展的比較為本站研究。",sources});});
 artistBios["Georg Baselitz"].life="1938–2026";
 artistBios["Georg Baselitz"].bio+=" 2026年4月30日逝世，享年88歲。";
+
+const artistRelations = [
+  [
+    "Gustav Klimt",
+    "Egon Schiele",
+    "支持與藝術影響",
+    "克林姆支持年輕席勒；席勒早期方形畫幅與裝飾背景可看出分離派脈絡，後轉向獨立輪廓與留白。這不是正式學院師徒。",
+    "https://www.belvedere.at/en/stories/who-was-egon-schiele"
+  ],
+  [
+    "Georges Braque",
+    "Pablo Picasso",
+    "共同研究",
+    "1907–1914年間共同發展立體主義。分析立體主義的分面與綜合立體主義的符號、拼貼不應混為一談。",
+    "https://www.metmuseum.org/pt/essays/cubism"
+  ],
+  [
+    "Pablo Picasso",
+    "Piet Mondrian",
+    "藝術影響",
+    "立體主義為蒙德里安研究物體結構與平面關係提供歷史背景，但其新造形主義並不延續立體主義的物體分面。",
+    "https://www.metmuseum.org/essays/geometric-abstraction"
+  ],
+  [
+    "Theo van Doesburg",
+    "Piet Mondrian",
+    "共同發展畫派",
+    "1917年共同發展風格派，後來范杜斯堡的斜線構圖與蒙德里安的正交構圖出現差異。",
+    "https://www.moma.org/collection/works/80028"
+  ],
+  [
+    "Francis Bacon",
+    "Lucian Freud",
+    "同儕與雙向肖像",
+    "兩人互畫肖像，培根多使用攝影資料重新構造形體，佛洛伊德則以寫生與素描累積觀察。不同方式並非藝術能力高下。",
+    "https://www.francis-bacon.com/life/family-friends-sitters/lucian-freud"
+  ],
+  [
+    "Gerhard Richter",
+    "Thomas Struth",
+    "學院教師",
+    "施特魯斯在杜塞道夫先跟隨里希特學習繪畫，後轉向攝影。這是明確的教學關係，不只是作品看起來相似。",
+    "https://www.metmuseum.org/de/essays/photography-in-dusseldorf"
+  ],
+  [
+    "Bernd and Hilla Becher",
+    "Thomas Struth",
+    "攝影教學",
+    "貝歇夫婦的類型學方法與控制視點影響施特魯斯的城市攝影，他後來以博物館觀者擴展觀看的社會脈絡。",
+    "https://www.metmuseum.org/art/collection/search/284784"
+  ],
+  [
+    "Bernd and Hilla Becher",
+    "Thomas Ruff",
+    "攝影教學與影響",
+    "類型學及規格化的觀看方式影響魯夫早期肖像；後來魯夫轉向既有媒體圖像及數位加工。",
+    "https://www.metmuseum.org/exhibitions/listings/2007/depth-of-field/photo-gallery"
+  ],
+  [
+    "Michelangelo Buonarroti",
+    "Auguste Rodin",
+    "跨時代藝術研究",
+    "羅丹赴義大利研究米開朗基羅；《地獄之門》相關人體有可辨認的古典構圖來源。兩人相隔數世紀，不是師徒。",
+    "https://www.musee-rodin.fr/en/resources/creative-process/human-body-rodins-sculpture-nature-and-ideal-movement-and-expression"
+  ],
+  [
+    "Michelangelo Buonarroti",
+    "Jacopo Tintoretto",
+    "雕塑模型研究",
+    "丁托列托對米開朗基羅《晝》的素描研究具作品證據，不能由此推定正式受教。",
+    "https://www.metmuseum.org/art/collection/search/340881"
+  ],
+  [
+    "Diego Velázquez",
+    "Francis Bacon",
+    "圖像原型",
+    "教宗英諾森十世肖像經攝影複製成為培根教宗系列的原型；本展丁托列托是策展並置。",
+    "https://www.francis-bacon.com/artworks/paintings/study-pope-vi"
+  ],
+  [
+    "Diego Velázquez",
+    "Pablo Picasso",
+    "圖像改寫",
+    "1957年畢卡索以《宮女》為母題展開系列研究，重新配置人物形體與空間。與培根教宗系列是不同母題的改寫。",
+    "https://museupicassobcn.cat/en/collection/artwork/las-meninas-maria-agustina-sarmiento-and-infanta-margarita-maria-0"
+  ],
+  [
+    "Robert Rauschenberg",
+    "Cy Twombly",
+    "同儕合作",
+    "兩人在黑山學院的交往及共同參與作品製作反映協作環境，並不等同於固定師徒。",
+    "https://www.moma.org/slideshows/212/2681"
+  ],
+  [
+    "Orazio Gentileschi",
+    "Artemisia Gentileschi",
+    "父親與早期訓練",
+    "父親奧拉齊奧是其最初的老師；後來她獨立經營畫室並取得跨地區委託。",
+    "https://space.artmuseum.indiana.edu/artists/66"
+  ]
+];
+const relationChinese = {"Georges Braque":"喬治・布拉克","Theo van Doesburg":"西奧・范・杜斯堡","Bernd and Hilla Becher":"伯恩德與希拉・貝歇","Michelangelo Buonarroti":"米開朗基羅","Diego Velázquez":"迪亞哥・委拉斯奎茲","Robert Rauschenberg":"羅伯特・勞森伯格","Orazio Gentileschi":"奧拉齊奧・簡提列斯基"};
