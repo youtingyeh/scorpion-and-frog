@@ -312,3 +312,19 @@ const artistVideoResearch={
     }
   ]
 };
+
+artistVideoResearch["Pablo Picasso"][0].sources.splice(3,0,["謝拉克洛瓦｜畢卡索專題（正文待核）","https://www.youtube.com/watch?v=bU3PosloOYw"]);
+artistVideoResearch["Gustav Klimt"][0].sources.unshift(["謝拉克洛瓦｜克林姆專題（正文待核）","https://www.youtube.com/watch?v=F6i-Npqk2_E"]);
+artistVideoResearch["Andy Warhol"]=[{title:"重複圖像如何成為藝術語言",body:"比較本展雙馬龍與多色自畫像，先固定構圖，再逐一觀察每個版本的色相、墨色和辨識程度。重複的目的不一定在於增加圖像數量：也可能讓觀者注意媒體生產、明星身分和圖像在傳播中的變異。將網版印刷與培根三聯畫並列，可以區分同一素材的印刷變體與手繪形體的重新構造。",status:"已確認謝拉克洛瓦在其他平台發表沃荷專題，未取得影片正文；此段為本站獨立分析。",sources:[["謝拉克洛瓦｜沃荷專題（原作者發布頁）","https://www.bilibili.com/video/BV1mP41177LB/"],["MoMA｜金色瑪麗蓮","https://www.moma.org/collection/works/79737"]]}];
+const techniqueResearchSource=["有點藝思哦｜一口氣看懂西方藝術（第三方摘要）","https://podwise.ai/episodes/7872276"];
+for(const [en,title,body] of [
+["Pablo Picasso","形體、色彩、筆觸：三個觀看維度","第三方摘要將講者的觀看方法概括為形體、色彩、筆觸之間的取捨。可用這三個面向理解本展畢卡索：哭泣女人的局部形體衝突、女子半身像的色面分配、沉睡女子的輪廓節奏。三者並非互斥，應辨認作品在特定畫幅中的優先順序，而不是替全部西方藝術設定固定演進定律。"],
+["Sanyu","線條究竟是塑形還是書寫？","第三方摘要對有點藝思哦潘玉良專題的整理指出，書寫性線條與西方油畫塑形之間的關係是其討論重點。此觀點可延伸至另一位旅法藝術家常玉，但不能說兩人同師或使用同一技法。本展裸女背像以連續曲線界定人體，荷塘白鶴則以筆勢組織屏風的橫向空間；與席勒對讀，可辨認連續線、折角與色面三種因素如何分工。"],
+["Mark Rothko","當形體被移除後，色彩如何獨立？","第三方摘要所提出的形體、色彩、筆觸框架，可用來檢驗色域繪畫的特性：羅斯科畫面沒有可辨認物件，卻仍以矩形邊界和透明顏料建構深度。此處形體不等於人體，而是相鄰色域之間的邊界關係。比較本展兩件作品時，不應把色彩與筆觸當作可以完全分開的元素。"],
+["Francis Bacon","變形肖像不是放棄造型","以形體、色彩、筆觸三個維度比較委拉斯奎茲的教宗原畫與培根本展作品，前者以明暗塑造肉身、服飾與座椅，後者保留部分格式，透過擦抹和不穩定形體轉移視覺重心。此觀看框架參考有點藝思哦節目第三方摘要，實際三畫比較則由本站依作品與館方資料撰寫。"]
+]){
+ const source=en==="Sanyu"?["有點藝思哦｜潘玉良專題第三方摘要","https://podwise.ai/podcasts/19890"]:techniqueResearchSource;
+ (artistVideoResearch[en]??=[]).push({title,body,status:"第三方節目摘要可讀，未核對完整原音；延伸至本展的分析為本站撰寫。",sources:[source]});
+}
+
+artistVideoResearch["Pablo Picasso"].push({title:"藝術家的生涯不能等同於一個流派",body:"謝拉克洛瓦在2023年馬蒂斯訪談中指出，畢卡索長期改變創作方法，立體主義只涵蓋生涯的一部分。這是可讀訪談內容，不是畢卡索專題影片的逐字稿。用這一觀點回看本展，1938年女子半身像、1946年沉睡女子和1971年男子頭像應按照各自年代、技法和題材理解；將所有面孔變形稱為立體主義，會抹去數十年間的藝術變化。",status:"原作者公開訪談文字；本站延伸比較。",sources:[["謝拉克洛瓦｜POP TOY RADIO 馬蒂斯訪談","https://podcasts.apple.com/us/podcast/pop-toy-radio/id1566716790?l=pt-BR"],["大都會｜畢卡索生涯","https://www.metmuseum.org/pt/essays/pablo-picasso-1881-1973"]]});
