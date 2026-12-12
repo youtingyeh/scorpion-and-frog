@@ -56,3 +56,8 @@ main{max-width:1500px;margin:auto;padding:1rem clamp(1rem,3vw,3rem) 3rem}main>se
 @media(max-width:1200px){.artist-catalog{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:950px){.artist-catalog{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.artist-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.artist-index-card{font-size:.88rem;min-height:58px;padding:.5rem;gap:.4rem}.artist-portrait{width:30px;height:30px;flex-basis:30px}#gallery #filters .search-field{flex:1 0 100%}#gallery #filters{gap:.4rem}#gallery #filters select,#gallery #filters .check{height:40px;font-size:.8rem;padding:.4rem .55rem}}
+
+/* v9 research content, compact artist identity portrait. */
+.artist-reading .artist-head{display:flex;align-items:center;justify-content:flex-start;gap:.9rem}.reader-portrait{display:block;flex:0 0 64px;width:64px;height:64px;overflow:hidden;border-radius:3px}.reader-portrait img{display:block;width:100%;height:100%;object-fit:cover}.artist-reading .artist-head>div{min-width:0}.artist-reading .artist-head h3{overflow-wrap:anywhere}
+.bio-life{font-size:.88rem;color:var(--muted);margin:.15rem 0}.bio-lead{font:550 clamp(1.2rem,2vw,1.6rem)/1.5 var(--display);margin:.4rem 0 1rem}.bio-part{border-top:1px solid var(--line);padding:1rem 0}.bio-part h5{font:550 1.15rem/1.5 var(--display);color:var(--green);margin:0 0 .5rem}.bio-part>p{font-size:1.03rem;line-height:1.95;max-width:78ch;margin:.4rem 0}.bio-part .source-note,.research-sources{font-size:.85rem;color:var(--muted);line-height:1.7}.research-sources a{display:inline-block;margin:.2rem .25rem .2rem 0}
+@media(max-width:640px){.reader-portrait{width:48px;height:48px;flex-basis:48px}.bio-part>p{font-size:1rem}}
