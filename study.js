@@ -1266,3 +1266,12 @@ careerStudies["Gustav Klimt"].periods[2][2]="晚期更重視色彩、圖案與�
 
 careerStudies["David Hockney"].periods[0][0]="1960–1967";
 careerStudies["David Hockney"].periods[0][1]="英國具象與加州水景";
+
+// Editorial audit: confirmed works, dates and qualified assignments.
+for(const [en,i,ids] of [["Pablo Picasso",4,[15]],["Georg Baselitz",1,[13]],["Louise Bourgeois",2,[27,44]],["Hiroshi Sugimoto",2,[25]],["Maurizio Cattelan",1,[14,29,46]],["Thomas Demand",1,[45]],["Marlene Dumas",1,[22]],["Charles Ray",1,[63]]]){if(["Pablo Picasso","Louise Bourgeois","Hiroshi Sugimoto"].includes(en))careerStudies[en].periods[i][3]=[...new Set([...careerStudies[en].periods[i][3],...ids])];}
+workStudies[41][2]="培根的坐姿與座椅框架來自委拉斯奎茲的教宗原畫；丁托列托是本展另選的比較作品。兩件並置可比較宗教肖像中權威的建立與瓦解，不是直接師承。";
+workStudies[63][1]="依館方第20點，雷以工業鋁材改寫古代獅子攻擊馬的構圖，動物相互交纏形成緊張體量。2018年另有純銀同題作品紀錄，本展版本以實物標籤為準。";
+workStudies[38][1]="深紅色調連結衣服與背景。館方指出左上方隱約有兩張臉，安靜的坐姿與浮現的臉部形象形成張力，顯示畫家開始偏離傳統上流社會肖像格式。";
+workStudies[46][1]="館方指出大理石製的蛋被釘於牆面；脆弱外形與堅硬材料形成矛盾。";
+workStudies[59][1]="六扇相連屏風使荷塘橫向展開，白鶴與荷葉引導視線；背景規律筆觸帶出平面節奏。";
+const p5=officialGuide.find(p=>p.n===5);p5.ids=[...new Set([...p5.ids,15])];
