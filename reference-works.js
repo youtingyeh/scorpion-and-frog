@@ -1409,3 +1409,5 @@ deepComparisons.push(...[
     ]
   }
 ]);
+
+for(const [artist,title,file] of [["Adriaen Coorte","懸掛葡萄、兩顆歐楂與蝴蝶的靜物","Adriaen Coorte - Still Life with a Hanging Bunch of Grapes, Two Medlars, and a Butterfly - 2020.16.1 - National Gallery of Art.jpg"],["Artemisia Gentileschi","猶滴斬殺荷羅浮尼","Artemisia Gentileschi - Giuditta decapita Oloferne - Google Art Project.jpg"],["Jacopo Tintoretto","最後的晚餐（聖喬治馬焦雷教堂）","Tintoretto, Jacopo - Ultima cena - San Giorgio Maggiore.jpg"]]){const x=careerReferences.find(y=>y.artist===artist&&y.title===title);if(x){x.img="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file.replaceAll(" ","_"))+"?width=900";x.imageSource="https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(file.replaceAll(" ","_"));x.imageLicense="Public Domain";}}
