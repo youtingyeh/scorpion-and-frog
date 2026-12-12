@@ -378,3 +378,186 @@ const additionalReferences=[
   }
 ];
 externalWorks.push(...additionalReferences);
+
+const careerReferences=[
+  {
+    "artist": "Jacob Cornelisz van Oostsanen",
+    "stage": 0,
+    "title": "基督卸下十字架與安葬",
+    "year": "1514",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/651112",
+    "img": "",
+    "note": "木刻版畫；與本展受難油畫並讀，區分印刷媒介的線條組織及油彩的敘事層次。館方此筆館藏未提供圖像。"
+  },
+  {
+    "artist": "Jacopo Tintoretto",
+    "stage": 1,
+    "title": "米開朗基羅《晝》的素描研究",
+    "year": "約1550–1555",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/340881",
+    "img": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/340881/771145/main-image",
+    "note": "黑白粉筆在藍紙上描繪小型雕塑模型，從非原雕塑可見的角度研究縮短法、亮面及陰影；不是直接師承。"
+  },
+  {
+    "artist": "Auguste Rodin",
+    "stage": 1,
+    "title": "行走的人",
+    "year": "1900年前塑模，1914年前鑄造（此館藏版本）",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/198565",
+    "img": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/198565/1711143/main-image",
+    "note": "殘缺軀幹與原為其他人物製作的雙腿組合；藝術家將動勢視為足以完成作品的條件。與本展伊麗絲對照片段雕塑。"
+  },
+  {
+    "artist": "Lucian Freud",
+    "stage": 0,
+    "title": "1952年培根肖像",
+    "year": "1952",
+    "museum": "Francis Bacon 作品全集研究",
+    "url": "https://www.francis-bacon.com/life/family-friends-sitters/lucian-freud",
+    "img": "",
+    "note": "基金會確認此油畫及多件素描；可由細密輪廓、長時間觀察研究佛洛伊德的早期方法。不是本展兩件素描。"
+  },
+  {
+    "artist": "Cy Twombly",
+    "stage": 0,
+    "title": "無題",
+    "year": "1955",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/37220",
+    "img": "",
+    "note": "早期素描，對照後來環線的規律、尺度與筆跡密度。"
+  },
+  {
+    "artist": "Cy Twombly",
+    "stage": 1,
+    "title": "無題（黑板系列）",
+    "year": "1967",
+    "museum": "MOCA",
+    "url": "https://www.moca.org/collection/work/untitled",
+    "img": "",
+    "note": "白色蠟筆環線在灰色畫布上形成反覆動作，與本展環線作品比較，不直接推定同一系列。"
+  },
+  {
+    "artist": "Georg Baselitz",
+    "stage": 1,
+    "title": "埃爾克肖像之一",
+    "year": "1969",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/844405",
+    "img": "",
+    "note": "以倒置照片為素材；本展動物及人物倒置作品由此理解題材辨識與表面形式之間的差別。"
+  },
+  {
+    "artist": "Marlene Dumas",
+    "stage": 1,
+    "title": "畫家",
+    "year": "1994",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/101473",
+    "img": "",
+    "note": "單一人物肖像與本展群像對讀，研究既有照片經色彩、輪廓、筆觸改造後的觀看方式。"
+  },
+  {
+    "artist": "Thomas Schütte",
+    "stage": 0,
+    "title": "工作室一號（建築模型系列）",
+    "year": "1983模型，2006年系列紀錄",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/147917",
+    "img": "",
+    "note": "建築模型不是單純施工草圖，可作為獨立的空間與尺度實驗。"
+  },
+  {
+    "artist": "Thomas Schütte",
+    "stage": 1,
+    "title": "鋼製女子一號",
+    "year": "1998",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/215028",
+    "img": "",
+    "note": "由陶瓷小型研究轉為大型鋼雕塑；與本展青銅女子比較材料與尺度，非同一版本。"
+  },
+  {
+    "artist": "Thomas Schütte",
+    "stage": 1,
+    "title": "聯合的敵人一號",
+    "year": "2011",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/174098",
+    "img": "",
+    "note": "早期人物模型轉為十倍以上尺度的青銅雕塑，展示模型到紀念碑的發展。"
+  },
+  {
+    "artist": "Jeff Koons",
+    "stage": 1,
+    "title": "氣球狗（黃色）",
+    "year": "1994–2000",
+    "museum": "Whitney",
+    "url": "https://whitney.org/media/1070",
+    "img": "",
+    "note": "本展紅色版的同系列另一色彩版本，形體保持相近，表面反射則受顏色及空間光照影響。"
+  },
+  {
+    "artist": "Maurizio Cattelan",
+    "stage": 1,
+    "title": "All（回顧展裝置）",
+    "year": "2011",
+    "museum": "Guggenheim",
+    "url": "https://www.guggenheim.org/exhibition/maurizio-cattelan-all",
+    "img": "",
+    "note": "非單一雕塑；大量作品懸吊於中庭，讓展覽本身成為作品閱讀的條件。"
+  },
+  {
+    "artist": "Danh Vo",
+    "stage": 1,
+    "title": "We the People",
+    "year": "2011–2016",
+    "museum": "Guggenheim",
+    "url": "https://www.guggenheim.org/audio/track/we-the-people-detail-by-danh-vo",
+    "img": "",
+    "note": "原尺寸自由女神像銅質部件不組裝，分散各地，讓文化物件的流通成為作品。"
+  },
+  {
+    "artist": "Thomas Demand",
+    "stage": 0,
+    "title": "房間",
+    "year": "1996",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/57201",
+    "img": "",
+    "note": "以照片為來源製作紙模型後重新拍攝；與本展紙製櫻花相比，房間是既有媒體場景的重建。"
+  },
+  {
+    "artist": "Thomas Demand",
+    "stage": 1,
+    "title": "投票",
+    "year": "2001",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/88108",
+    "img": "",
+    "note": "紙與卡紙重建既有影像，刪去人物等資訊，使攝影的真實感與人造性並存。"
+  },
+  {
+    "artist": "Louise Bourgeois",
+    "stage": 0,
+    "title": "人物",
+    "year": "約1948",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/63084",
+    "img": "",
+    "note": "早期直立人物雕塑可與本展蜘蛛、編織物比較，觀察從獨立形體走向包覆及可環繞空間。"
+  },
+  {
+    "artist": "Louise Bourgeois",
+    "stage": 0,
+    "title": "形體",
+    "year": "1954",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/81982",
+    "img": "",
+    "note": "人物系列與離開法國的親友記憶有關；狹長形體及物件間距與晚期空間雕塑形成對照。"
+  }
+];
