@@ -12,3 +12,17 @@ nav{background:#fffdf7;gap:clamp(.65rem,2vw,1.8rem)}.hero h1{white-space:normal}
 .comparison-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pair>*+*{border-left:1px solid var(--line);padding-left:.5rem}.pair img{display:block}.comparison{min-width:0}.comparison p{line-height:1.85}
 #artistContext{border-top:1px solid var(--line);margin-top:1.1rem}#artistContext h3{font-size:1rem;color:#3b492f}
 @media(max-width:600px){.artist-head{display:block}.artist-chapter{padding:1.3rem 0}.comparison-grid{grid-template-columns:1fr}.grid{gap:.7rem}.card span,.card strong{padding:0 .6rem}.card strong{font-size:.9rem}.artist-index{gap:.25rem}.artist-index button{padding:.35rem .5rem}}
+
+/* Career study and side-by-side reading */
+.career-block{margin:1.3rem 0 1.9rem;padding:1.2rem 0;border-block:1px solid var(--line)}
+.career-block h4,.section-label{font-weight:600;font-size:1.02rem;margin:0 0 .8rem;color:#48533b}
+.career-periods{display:grid;gap:0}.career-stage{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:1rem;padding:.95rem .85rem;border-bottom:1px solid var(--line)}
+.career-stage:last-child{border-bottom:0}.career-stage.has-exhibit{border-left:3px solid #7c895a;background:#edeee2}
+.period-years{font-size:.82rem;letter-spacing:.03em;color:#565e48;font-variant-numeric:tabular-nums}
+.career-stage h5{font:600 1.13rem/1.45 "Noto Serif TC","PMingLiU",serif;margin:0 0 .4rem}
+.career-stage p{margin:0;max-width:68ch;line-height:1.85}
+.stage-works{margin-top:.6rem;font-size:.85rem;line-height:1.7}.stage-works strong{color:#46552e;margin-right:.5rem}
+.source-note{font-size:.8rem;color:#65695b;margin:.8rem 0 0}.work-study h3{margin:1rem 0 .7rem}.work-study h4{font-size:.95rem;margin:.9rem 0 .25rem;color:#46552e}.work-study p{margin:.25rem 0 .7rem;line-height:1.85}
+.official-point{border-top:1px solid var(--line);padding:1.4rem 0}.official-point h3{font:600 1.4rem/1.4 "Noto Serif TC","PMingLiU",serif;margin:.4rem 0}.official-point p{margin:.3rem 0 .8rem}.official-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.8rem;margin-bottom:.8rem}.official-photos a{min-width:0;text-decoration:none}.official-photos img{display:block;width:100%;height:180px;object-fit:contain;background:#e9e3d4}.official-photos span,.pair a span{display:block;font-size:.82rem;line-height:1.5;margin:.45rem 0;color:#565c4e}
+@media(min-width:900px){.detail>img{position:sticky;top:0}.career-stage{gap:2rem}.official-photos{max-width:900px}}
+@media(max-width:600px){.career-stage{grid-template-columns:1fr;gap:.3rem;padding:.8rem .5rem}.official-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.official-photos img{height:130px}.comparison h3{margin-top:.3rem}}
