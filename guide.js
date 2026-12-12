@@ -118,7 +118,11 @@ for(const item of works) if(typeof item.related==="number"){const p=works[item.r
 // Expand content without requiring a modal for the artist's career.
 function careerHTML(en){
  const data=careerStudies[en];if(!data)return "";
- return '<section class="career-block"><h4>創作時期與本展作品</h4><div class="career-periods">'+data.periods.map(([years,title,body,ids])=>'<article class="career-stage'+(ids.length?' has-exhibit':'')+'"><span class="period-years">'+years+'</span><div><h5>'+title+'</h5><p>'+body+'</p>'+(ids.length?'<div class="stage-works"><strong>本展照片</strong> '+ids.map(link).join(" · ")+'</div>':'')+'</div></article>').join("")+'</div><p class="source-note">分期為本站整理，非藝術家或館方的固定分類。 <a href="'+data.source+'" target="_blank" rel="noopener">研究參考 ↗</a></p></section>';
+ const stageRefs=typeof careerReferences==="undefined"?[]:careerReferences.filter(x=>x.artist===en);
+ return '<section class="career-block"><h4>創作時期與本展作品</h4><div class="career-periods">'+data.periods.map(([years,title,body,ids],j)=>{
+ const refs=stageRefs.filter(x=>x.stage===j);
+ return '<article class="career-stage'+(ids.length?' has-exhibit':'')+'"><span class="period-years">'+years+'</span><div><h5>'+title+'</h5><p>'+body+'</p>'+(ids.length?'<div class="stage-works"><strong>本展作品</strong> '+ids.map(id=>'<a href="#art-'+root(work(id)).id+'">'+work(id).title+'</a>').join(" · ")+'</div>':'')+(refs.length?'<div class="stage-references">'+refs.map(x=>'<article class="stage-reference">'+(x.img?'<a class="stage-reference-image" href="'+x.url+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'+x.img+'" alt="'+x.title+'" onerror="this.parentElement.remove()"></a>':'')+'<div><p class="source-note">展外代表作 · '+x.year+'</p><h6>'+x.title+'</h6><p>'+x.note+'</p><a href="'+x.url+'" target="_blank" rel="noopener">'+x.museum+'｜原始資料 ↗</a></div></article>').join("")+'</div>':'')+'</div></article>';
+ }).join("")+'</div><p class="source-note">分期為本站整理，非藝術家或館方的固定分類。 <a href="'+data.source+'" target="_blank" rel="noopener">研究參考 ↗</a></p></section>';
 }
 function studyHTML(id){
  const data=workStudies[id];if(!data)return "";
