@@ -1039,3 +1039,56 @@ careerReferences.push(...[
   }
 ]);
 for(const [artist,stage,title] of [["Piet Mondrian",3,"百老匯爵士樂"],["Egon Schiele",2,"穿襯衣的坐姿女子"],["Egon Schiele",2,"穿束腹與靴子的坐姿女子"],["Barnett Newman",0,"合一之一"],["Francis Picabia",2,"Aello"],["Anselm Kiefer",1,"名歌手（同題館藏）"]]){const x=externalWorks.find(y=>y.artist===artist&&y.title===title);if(x&&!careerReferences.some(y=>y.artist===artist&&y.stage===stage&&y.title===title))careerReferences.push({...x,stage});}
+
+careerReferences.push(...[
+  {
+    "artist": "Jacopo Tintoretto",
+    "stage": 2,
+    "title": "最後的晚餐（聖喬治馬焦雷教堂）",
+    "year": "1592–1594",
+    "museum": "義大利文化資產目錄",
+    "url": "https://catalogo.beniculturali.it/detail/HistoricOrArtisticProperty/0500123375",
+    "img": "",
+    "note": "桌面呈斜向延伸，光源、天使與侍從形成多層空間。與達文西正面、對稱的構圖相比，丁托列托以偏心透視和戲劇光線安排敘事。這是同題材比較，並非杉本博司所拍蠟像的直接原型。"
+  },
+  {
+    "artist": "Francis Picabia",
+    "stage": 0,
+    "title": "松樹：聖奧諾拉島的日光效果（坎城）",
+    "year": "1906",
+    "museum": "MoMA 展覽導覽",
+    "url": "https://www.moma.org/audio/playlist/37/594",
+    "img": "",
+    "note": "早期以印象派風景取得市場成功，著重日光、色彩與自然景觀。對照1914年的烏德妮，觀察藝術家如何轉向非具象構成；不能將後期所有畫作理解成逐步抽象化的單線過程。"
+  },
+  {
+    "artist": "Cy Twombly",
+    "stage": 2,
+    "title": "無題（玫瑰）",
+    "year": "2008",
+    "museum": "Museum Brandhorst",
+    "url": "https://www.museum-brandhorst.de/en/collection/untitled-roses-646/",
+    "img": "",
+    "note": "晚期以大型玫瑰形象及流動色彩重組筆勢，與早期環線的節奏性並讀。圖像、書寫與色彩在晚期仍彼此交織，而非放棄抽象後回歸傳統植物畫。"
+  },
+  {
+    "artist": "Anselm Kiefer",
+    "stage": 2,
+    "title": "讓千花盛開",
+    "year": "2000",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/492318",
+    "img": "",
+    "note": "以毛澤東雕像與磚牆影像重疊形成大型攝影拼貼。可與本展里希特的毛澤東肖像比較政治圖像的再製及歷史記憶；兩位藝術家處理材料、媒介和政治歷史的方式並不相同。"
+  },
+  {
+    "artist": "Marlene Dumas",
+    "stage": 0,
+    "title": "夜行生物的眼睛（展覽）",
+    "year": "1985",
+    "museum": "藝術家官方檔案",
+    "url": "https://www.marlenedumas.nl/the-eyes-of-the-night-creatures/",
+    "img": "",
+    "note": "以早期大型肖像作品為中心的個展；藝術家生平資料記錄其對電影特寫的興趣。與本展年輕男孩們對讀，觀察臉部尺度、剪裁與顏料如何改變觀看距離。此條目是展覽研究，不是一件同名畫作。"
+  }
+]);
