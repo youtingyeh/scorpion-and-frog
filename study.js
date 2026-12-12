@@ -1258,3 +1258,8 @@ careerStudies["Louise Bourgeois"].periods[2][3].push(44);
 careerStudies["Charles Ray"].periods[1][2]="以精密製作、尺度調整及材料替換重新處理人物與動物。側臥女人於2018年完成；美洲獅襲擊犬的年代仍待核。";
 careerStudies["Charles Ray"].periods[1][3]=[1];
 careerStudies["Master of the Magdalene Legend"].source="https://tgm-go.com.tw/zh-tw/tours/v22upa16vx8tejbdnk1bmdk8/point/bjqapc5uipptzno2fbcujndh";
+
+// Correct exhibition chronology using the exhibition coverage; first Secession years, not mature gold period.
+careerStudies["Gustav Klimt"].periods[1][3]=[38];
+careerStudies["Gustav Klimt"].periods[1][2]="1897年成立維也納分離派，逐步探索平面花紋、象徵與金色表面。本展1897–1898年《扶手椅上的女士》屬分離派形成初期，採正方形畫幅；不可直接視為成熟金色時期。";
+careerStudies["Gustav Klimt"].periods[2][2]="晚期更重視色彩、圖案與人物輪廓的並置，與本展1897–1898年早期分離派肖像形成歷史對照。";
