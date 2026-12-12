@@ -1254,3 +1254,7 @@ careerStudies["David Hockney"].periods[1][2]="1968年伊舍伍德與巴查迪以
 careerStudies["David Hockney"].periods[1][3]=[43,42];
 careerStudies["David Hockney"].source="https://tgm-go.com.tw/zh-tw/tours/v22upa16vx8tejbdnk1bmdk8/point/u6zjmtv3gvavk53gnei0voru";
 careerStudies["Louise Bourgeois"].periods[2][3].push(44);
+
+careerStudies["Charles Ray"].periods[1][2]="以精密製作、尺度調整及材料替換重新處理人物與動物。側臥女人於2018年完成；美洲獅襲擊犬的年代仍待核。";
+careerStudies["Charles Ray"].periods[1][3]=[1];
+careerStudies["Master of the Magdalene Legend"].source="https://tgm-go.com.tw/zh-tw/tours/v22upa16vx8tejbdnk1bmdk8/point/bjqapc5uipptzno2fbcujndh";
