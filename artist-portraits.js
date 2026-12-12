@@ -2,8 +2,8 @@
 const artistPortraits = {
   "Jacob Cornelisz van Oostsanen": {
     "file": "Jacob Cornelisz. van Oostsanen - Self-Portrait - WGA05266.jpg",
-    "type": "自畫像",
-    "credit": "Jacob Cornelisz van Oostsanen",
+    "type": "肖像畫",
+    "credit": "Workshop of Jacob Cornelisz van Oostsanen",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Jacob_Cornelisz._van_Oostsanen_-_Self-Portrait_-_WGA05266.jpg"
   },
@@ -31,7 +31,7 @@ const artistPortraits = {
   "Gustav Klimt": {
     "file": "Klimt.jpg",
     "type": "肖像照片",
-    "credit": "",
+    "credit": "Josef Anton Trčka, 1914",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Klimt.jpg"
   },
@@ -164,15 +164,22 @@ const artistPortraits = {
   "Louise Bourgeois": {
     "file": "Louise Bourgeois, c. 2000.jpg",
     "type": "照片",
-    "credit": "Tetsuo Harada",
-    "license": "授權見原始圖檔頁",
+    "credit": "Tetsuo Harada, 1994",
+    "license": "CC0 1.0",
     "source": "https://commons.wikimedia.org/wiki/File:Louise_Bourgeois%2C_c._2000.jpg"
   },
   "Thomas Schütte": {
     "file": "Thomas Schütte in 2017 (cropped).jpg",
     "type": "照片",
-    "credit": "",
+    "credit": "Unknown photographer, 2017",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Thomas_Sch%C3%BCtte_in_2017_(cropped).jpg"
+  },
+  "Cy Twombly": {
+    "file": "Cy Twombly (Richmond Times-Dispatch, 1952).jpg",
+    "type": "照片",
+    "credit": "Unknown photographer / Richmond Times-Dispatch, 1952-05-25",
+    "license": "Public domain (US, copyright not renewed)",
+    "source": "https://commons.wikimedia.org/wiki/File:Cy_Twombly_(Richmond_Times-Dispatch,_1952).jpg"
   }
 };
