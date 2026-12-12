@@ -7,7 +7,7 @@ const prompts = [
   "比較輪廓和它周圍的空間。如果換個觀看角度，最先消失的細節會是哪一個？"
 ];
 const comparisons = [
-  [40,41,"教宗與樞機主教","培根與丁托列托的兩幅作品由館方並置。兩人都坐在高背座椅上。比較坐姿、手部和臉部，留意座椅何時成了權力的支撐，何時像把人框住。"],
+  [40,41,"教宗與樞機主教","培根與丁托列托的兩幅作品由館方並置。丁托列托以從容雙手、衣袍和姿態建立權威；培根讓雙手退出畫面，頭部扭曲成為焦點。座椅由身分的支撐變為形體的限制。"],
   [5,10,"色塊的邊界","把羅斯科的色面與蒙德里安的矩形並讀。一邊是顏色沿著邊界互相滲入，另一邊是黑線讓每塊顏色各有位置。沿著畫面邊緣走一圈，重心會落在哪個色塊？"],
   [42,43,"兩個人的距離","霍克尼以池邊和室內兩種空間安排人物。泳池以水面與池沿分隔；室內則以家具拉開間距。找出兩幅作品中，哪條線帶你從一人看向另一人。"],
   [7,25,"兩種宗教敘事","十字架把人物往上引，晚餐長桌讓視線橫向移動。先指出兩幅畫各自的中心，再比較旁觀者如何用手勢回應事件。"],
@@ -57,7 +57,23 @@ const artistInfo = {
 // Confirmed or strongly matched against the numbered official tour;
 // descriptive titles remain for photographs without a confident match.
 const corrections={
-  1:{title:"側臥女人",artist:"查爾斯・雷",en:"Charles Ray",year:"2018"},
+  33:{title:"扮作女先知的貴婦肖像",artist:"布魯日畫派藝術家",en:"Artist of the Bruges School",year:"約1520–1530"},
+  34:{title:"老繪畫陳列館，自畫像，慕尼黑",year:"2000"},
+  36:{title:"西班牙女子"},
+  38:{title:"扶手椅上的女士"},
+  39:{title:"哭泣的女人之一"},
+  44:{title:"編織的孩子",artist:"路易絲・布爾喬亞",en:"Louise Bourgeois",year:"2002"},
+  45:{title:"盛開",artist:"托瑪斯・德曼",en:"Thomas Demand"},
+  46:{title:"始",artist:"毛里齊奧・卡特蘭",en:"Maurizio Cattelan"},
+  47:{year:"1994–2000"},
+  49:{title:"裝著野草莓的瓷碗靜物畫"},
+  51:{title:"沉睡的女子肖像之三"},
+  57:{title:"伊戈兒",year:"1971"},
+  58:{title:"名歌手"},
+  59:{title:"荷塘白鶴",artist:"常玉",en:"Sanyu"},
+  61:{title:"男人與女人（擁抱）"},
+  63:{title:"美洲獅襲擊犬",artist:"查爾斯・雷",en:"Charles Ray"},
+  1:{title:"側臥女人",artist:"查爾斯・雷",en:"Charles Ray"},
   2:{title:"兩支蠟燭"},
   3:{title:"白焰之一"},
   4:{title:"無題",year:"1955"},
@@ -84,6 +100,11 @@ const corrections={
   43:{year:"1968"}
 };
 Object.assign(artistInfo,{
+ "Artist of the Bruges School":[1520,"北方文藝復興（活躍年代作排序）","匿名畫家的個人生平不詳，以活動年代及作品傳統介紹。"],
+ "Thomas Demand":[1964,"當代觀念攝影","以紙製模型和攝影重新構造現實；照片不是原始場景的直接證據。"],
+ "Auguste Rodin":[1840,"現代雕塑先驅","以片段、姿勢與表面處理重塑雕塑的身體表現。"],
+ "Lucian Freud":[1922,"戰後英國具象","透過寫生、形體及筆觸研究人體的物質存在。"],
+ "Master of the Magdalene Legend":[1480,"尼德蘭繪畫（活躍年代作排序）","匿名畫家，依藝術史歸名及活動年代整理。"],
  "Charles Ray":[1953,"當代雕塑","透過尺度調整、精密製作與材料反射，讓平常的人體姿態成為對觀看與再現的研究。"],
  "Jacob Cornelisz van Oostsanen":[1472,"北方文藝復興","約1472年生。宗教敘事將多人物、遠景與象徵細節納入同一畫面；可對照文藝復興後期對人物姿態與空間的不同處理。"],
  "Thomas Schütte":[1954,"當代雕塑","在人物模型、建築構想和大型鑄造雕塑之間工作，以扭曲、尺度與材質重新檢驗人體的再現。"],
@@ -91,6 +112,7 @@ Object.assign(artistInfo,{
  "Danh Vo":[1975,"當代觀念藝術與裝置","以歷史物件、移置與重新組合處理殖民歷史、宗教及身分；物件原先的文化脈絡與新的展示方式同樣重要。"]
 });
 for(const item of works) if(corrections[item.id]) Object.assign(item,corrections[item.id]);
+works[39].note="座椅的幾何框架與扭曲頭部形成張力；依館方導覽，畫中未呈現雙手。";
 for(const item of works) if(typeof item.related==="number"){const p=works[item.related-1];if(p){item.artist=p.artist;item.en=p.en;item.year=p.year;}}
 
 // Expand content without requiring a modal for the artist's career.
@@ -156,13 +178,15 @@ function render(){
  const cards=items=>items.map(item=>{const group=groups.get(parentId(item)).sort((a,b)=>a.id-b.id);orderedPhotos.push(item.id,...group.filter(x=>x.id!==item.id).map(x=>x.id));return cardHTML(item,group);}).join("");
  if(mode==="artist"){
   const sections=new Map();for(const item of reps){const key=item.artist||"作者待辨識";if(!sections.has(key))sections.set(key,[]);sections.get(key).push(item);}
-  $("#grid").innerHTML=[...sections].map(([name,items])=>{const en=items[0].en,info=artistInfo[en];return '<section class="artist-chapter"><header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p></div><div class="artist-era">'+(info?(en==="Jacob Cornelisz van Oostsanen"?"約":"")+info[0]+' 年生 · '+info[1]:"作者與年代待館方標籤確認")+'</div></header>'+(info?'<p class="artist-intro">'+info[2]+'</p>':'')+careerHTML(en)+'<h4 class="section-label">作品照片</h4><div class="grid">'+cards(items)+'</div></section>';}).join("");
+  $("#grid").innerHTML=[...sections].map(([name,items])=>{const en=items[0].en,info=artistInfo[en];return '<section class="artist-chapter"><header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p></div><div class="artist-era">'+(info?(en==="Jacob Cornelisz van Oostsanen"?"約":"")+info[0]+(en==="Artist of the Bruges School"?" 年左右活躍 · ":" 年生 · ")+info[1]:"作者與年代待館方標籤確認")+'</div></header>'+(info?'<p class="artist-intro">'+info[2]+'</p>':'')+careerHTML(en)+'<h4 class="section-label">作品照片</h4><div class="grid">'+cards(items)+'</div></section>';}).join("");
  }else{$("#grid").innerHTML='<div class="grid">'+cards(reps)+'</div>';}
 }
 $("#filters").addEventListener("submit", event => event.preventDefault());
 $("#filters").addEventListener("input", render);
 $("#comparisons").innerHTML = comparisons.map(([a,b,title,note]) => '<article class="comparison" id="compare-'+a+'-'+b+'"><h3>' + title + '</h3><div class="pair"><a href="#photo-' + a + '">' + picture(a) + '<span>'+work(a).artist+'｜'+work(a).title+'</span></a><a href="#photo-' + b + '">' + picture(b) + '<span>'+work(b).artist+'｜'+work(b).title+'</span></a></div><p>' + note + '</p></article>').join("");
-$("#officialPoints").innerHTML=officialGuide.map(p=>'<article class="official-point"><span class="period-years">導覽點 '+String(p.n).padStart(2,"0")+' · 展覽室 D</span><h3>'+p.t+'</h3><p>'+p.names+'</p><div class="official-photos">'+p.ids.map(id=>'<a href="#photo-'+id+'">'+picture(id)+'<span>'+work(id).title+'</span></a>').join("")+'</div><a href="'+p.url+'" target="_blank" rel="noopener">館方原始導覽 ↗</a></article>').join("");
+$("#officialPoints").innerHTML=officialGuide.map(p=>'<article class="official-point"><span class="period-years">導覽點 '+String(p.n).padStart(2,"0")+' · 展覽室 '+(p.room||'D')+'</span><h3>'+p.t+'</h3><p>'+p.names+'</p>'+(p.summary?'<p class="point-summary">'+p.summary+'</p>':'')+(p.ids.length?'':'<p class="source-note">館方確認展品，照片尚待配對。</p>')+'<div class="official-photos">'+p.ids.map(id=>'<a href="#photo-'+id+'">'+picture(id)+'<span>'+work(id).title+'</span></a>').join("")+'</div><a href="'+p.url+'" target="_blank" rel="noopener">館方原始導覽 ↗</a></article>').join("");
+const movementRelations=[["文藝復興與巴洛克","以光線、人體和宗教圖像建構敘事與身分。北方文藝復興與威尼斯畫派並非同一地區傳承；巴洛克則將光影、姿勢與情節張力加強。",[7,41,31],"歷史脈絡"],["分離派、表現主義與立體主義","克林姆的平面裝飾影響席勒，但席勒更重人體折角與留白；畢卡索則從不同視點重組形體。席勒與畢卡索的關係是技法對照，並非師徒。",[38,9,35],"影響與平行比較"],["立體主義與新造形主義","蒙德里安吸收立體主義對形式拆解的實驗，進而移除物件辨識，以正交結構與非對稱比例建立抽象秩序。",[35,10],"歷史影響"],["新造形主義與色域繪畫","蒙德里安的清晰格線、紐曼的色帶和羅斯科的柔化矩形各有不同的抽象理論，不能將後兩者簡化為蒙德里安的直接延伸。",[10,3,5],"跨流派比較"],["肖像傳統與戰後具象","培根引用委拉斯奎茲的教宗構圖；館方並置丁托列托，提供另一個權威肖像的歷史參照。里希特則以照片繪畫追問人物圖像的可信度。",[41,40,28],"引用與策展比較"],["普普藝術與當代影像","沃荷使用可重複的媒體圖像，魯夫處理低解析度來源，德曼以人造模型再製場景。三者共同挑戰影像原創性，但方法不同。",[23,17,45],"平行比較"],["雕塑、物件與觀念藝術","布爾喬亞讓空間及材料承載身體記憶；昆斯重作商品形象；卡特蘭和傅丹以展示、移置及材料轉換質疑制度。",[27,47,29,30],"跨媒材比較"],["風景與歷史記憶","常玉以屏風平面組織自然，巴塞利茲以倒置擾亂辨識，基弗讓歷史與物質進入風景。這是並列的觀看策略，並非線性演進。",[59,57,58],"策展比較"]];
+$("#movementRelations").innerHTML=movementRelations.map(([title,body,ids,type])=>'<article class="official-point"><span class="period-years">'+type+'</span><h3>'+title+'</h3><p>'+body+'</p><div class="official-photos">'+ids.map(id=>'<a href="#photo-'+id+'">'+picture(id)+'<span>'+work(id).artist+'｜'+work(id).title+'</span></a>').join("")+'</div></article>').join("");
 $("#timeline").innerHTML = eras.map(([title,note,ids]) => '<article><h3>' + title + '</h3><p>' + note + '</p><ul>' + ids.map(id => '<li>' + link(id) + '</li>').join("") + '</ul></article>').join("");
 $("#color").addEventListener("input", event => {
   $("#level").value = event.target.value + "%";
