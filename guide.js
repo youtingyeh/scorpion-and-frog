@@ -182,7 +182,7 @@ function render(){
   const sections=new Map();for(const item of reps){const key=item.artist||"作者待辨識";if(!sections.has(key))sections.set(key,[]);sections.get(key).push(item);}
   for(const entry of noPhotoItems){if(!theme&&!only&&words.every(word=>[entry.artist,entry.en,entry.title].join(" ").toLowerCase().includes(word))) sections.set(entry.artist,[]);}
   const chapters=[...sections].sort(([an,a],[bn,b])=>{const x=a[0]||noPhotoItems.find(i=>i.artist===an),y=b[0]||noPhotoItems.find(i=>i.artist===bn);return birth(x)-birth(y)||x.en.localeCompare(y.en);});
-  $("#grid").innerHTML=chapters.map(([name,items])=>{const entry=items[0]||noPhotoItems.find(i=>i.artist===name),en=entry.en,info=artistInfo[en];return '<section class="artist-chapter"><header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p></div><div class="artist-era">'+(info?(en==="Jacob Cornelisz van Oostsanen"?"約":"")+info[0]+(["Artist of the Bruges School","Master of the Magdalene Legend"].includes(en)?" 年左右活躍 · ":" 年生 · ")+info[1]:"作者與年代待館方標籤確認")+'</div></header>'+(info?'<p class="artist-intro">'+info[2]+'</p>':'')+careerHTML(en)+(items.length?'<h4 class="section-label">作品照片</h4><div class="grid">'+cards(items)+'</div>':'<h4 class="section-label">館方確認展品</h4><p>'+entry.title+'</p><p class="source-note">照片尚待配對 · <a href="'+officialGuide.find(p=>p.n===entry.point).url+'" target="_blank" rel="noopener">館方導覽點 '+entry.point+' ↗</a></p>')+'</section>';}).join("");
+  $("#grid").innerHTML=chapters.map(([name,items])=>{const entry=items[0]||noPhotoItems.find(i=>i.artist===name),en=entry.en,info=artistInfo[en];return '<section class="artist-chapter"><header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p></div><div class="artist-era">'+(info?(en==="Jacob Cornelisz van Oostsanen"?"約":"")+info[0]+(["Artist of the Bruges School","Master of the Magdalene Legend"].includes(en)?" 年左右活躍 · ":" 年生 · ")+info[1]:"作者與年代待館方標籤確認")+'</div></header>'+(info?'<p class="artist-intro">'+info[2]+'</p>':'')+careerHTML(en)+(items.length?'<h4 class="section-label">作品照片</h4><div class="grid">'+cards(items)+'</div>':'<h4 class="section-label">館方確認展品</h4><p>'+entry.title+'</p><p class="source-note">照片尚待配對 · <a href="'+officialGuide.find(p=>p.n===entry.point).url+'" target="_blank" rel="noopener">館方導覽點 '+entry.point+' ↗</a></p>')+(typeof externalHTML==='function'?externalHTML(en):'')+'</section>';}).join("");
  }else{$("#grid").innerHTML='<div class="grid">'+cards(reps)+'</div>';}
 }
 $("#filters").addEventListener("submit", event => event.preventDefault());
@@ -261,3 +261,5 @@ $("#review").onclick = () => { toggle(reviewed,"scorpion-reviewed",current); upd
 addEventListener("hashchange", route);
 render();
 route();
+
+if(typeof initReferenceStudies==='function')initReferenceStudies();
