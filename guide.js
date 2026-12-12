@@ -19,6 +19,48 @@ const eras = [
   ["二十世紀前半","席勒的輪廓、畢卡索的多重視角，以及蒙德里安的幾何，各自改變了畫面的觀看順序。",[8,10,35]],
   ["戰後與當代","色域、絲網印刷與雕塑提供三種觀看入口，分別從色彩、複製與尺度切入。",[5,23,47]]
 ];
+// Birth years and artist names checked against TCAM's official artist list.
+// Years are sorting keys; no invented dates for unidentified photographs.
+const artistInfo = {
+"Jacopo Tintoretto":[1518,"威尼斯文藝復興","以強烈明暗、斜向構圖及人物姿態組織畫面。宮廷與宗教肖像中的衣袍、座椅和手勢，使權力透過肉身呈現。"],
+"Artemisia Gentileschi":[1593,"義大利巴洛克","承接卡拉瓦喬式明暗對照，以具重量的身體、姿勢及光線表現聖經人物的心理處境。"],
+"Adriaen Coorte":[1665,"荷蘭靜物畫","常以深色背景、石質台面及少量物件構成靜物，讓光線、表皮和物體的孤立感成為焦點。"],
+"Gustav Klimt":[1862,"維也納分離派","在人物描繪與裝飾性平面之間建立張力；輪廓、服飾和圖案既能烘托也能遮蔽人物。"],
+"Piet Mondrian":[1872,"風格派／新造形主義","由風景與樹木的形式簡化走向正交線條、原色與非色彩；不等大的矩形和不對稱比例構成動態平衡。"],
+"Francis Picabia":[1879,"達達與多變的具象實驗","從印象派式風景走向抽象、機械圖像與達達，後來重新探索具象與既有影像。不能把他的整個生涯簡化成單一流派。"],
+"Pablo Picasso":[1881,"立體主義及現代具象","從藍色與玫瑰時期，經由與布拉克共同發展立體主義，到後來的多種具象實驗。面部的分解與重組讓單一視點不再是肖像的必要條件。"],
+"Egon Schiele":[1890,"奧地利表現主義","將人體輪廓、尖銳線條與留白變成表現工具；人物姿態及不穩定的構圖比理想化的解剖更重要。"],
+"Sanyu":[1895,"巴黎畫派與東方線描","將書寫性的線條、簡化人體與西方油畫媒材結合。留白和輪廓使人物不必依賴連續的明暗塑造。"],
+"Mark Rothko":[1903,"抽象表現主義／色域繪畫","早期人物與神話意象逐漸讓位於大型色面；柔化的邊界、透明層次和比例使色彩成為觀看經驗本身。"],
+"Barnett Newman":[1905,"抽象表現主義","以寬廣色面與垂直色帶建立畫面。色帶既是分隔也是連結，不只是背景上的一道線。"],
+"Francis Bacon":[1909,"戰後英國具象","借用藝術史、攝影及記憶中的人物，將五官、姿勢和空間扭曲；三聯畫則讓形象在不同框格中反覆變動。"],
+"Louise Bourgeois":[1911,"戰後雕塑與裝置","藉身體、家庭記憶、織物與空間處理依附、恐懼及保護等矛盾。蜘蛛意象同時容納庇護與威脅。"],
+"Cy Twombly":[1928,"戰後抽象與書寫性繪畫","以塗寫、環線、擦痕及文字建立畫面時間感，介於書寫、繪畫與身體手勢之間。"],
+"Andy Warhol":[1928,"普普藝術","利用網版印刷、重複和色彩替換，把明星、商品與自己的形象轉為可再製的圖像；複製並不消除每張影像的差異。"],
+"Gerhard Richter":[1932,"戰後德國繪畫","在照片繪畫、模糊處理與抽象之間工作，質疑照片和繪畫能否作為可靠的現實證據。"],
+"David Hockney":[1937,"英國普普與現代具象","用鮮明色彩、攝影資料及空間構成處理日常生活與人物關係。雙人肖像常藉視線和空隙，而非戲劇性表情，呈現心理距離。"],
+"Georg Baselitz":[1938,"戰後德國新表現主義","自1969年起以倒置形象削弱題材的直接辨識，將觀看轉向顏料、筆觸與畫布的構成。"],
+"Anselm Kiefer":[1945,"戰後德國藝術","以厚重材質、文字與歷史意象探討記憶；表面物質不是單純裝飾，而是作品意義的一部分。"],
+"Hiroshi Sugimoto":[1948,"觀念攝影","以精密攝影技術處理時間、再現和真實性；拍攝既有造景或圖像時，照片與其原型之間的距離成為主題。"],
+"Marlene Dumas":[1953,"當代具象繪畫","以照片與媒體影像為素材，利用流動的顏料、淡薄或不確定的輪廓處理身份、觀看權力與脆弱性。"],
+"Thomas Struth":[1954,"杜塞道夫攝影學派","以大型照片探索建築、博物館及觀眾；當觀看行為本身成為畫面題材，藝術作品與觀者的關係也被重新組織。"],
+"Jeff Koons":[1955,"當代雕塑與商品文化","將熟悉的大眾物件放大並以精密工業製程再造；鏡面材料把觀眾與展間納入作品的表面。"],
+"Thomas Ruff":[1958,"杜塞道夫攝影學派","從正面肖像延伸至媒體影像與數位圖像操作，研究影像如何被製造、流通及辨認。"]
+};
+const verifiedYears = {41:"約1562–1563",43:"1968"};
+for (const item of works) if (verifiedYears[item.id]) item.year = verifiedYears[item.id];
+const parentId = item => typeof item.related === "number" && works[item.related-1] ? item.related : item.id;
+const root = item => works[parentId(item)-1];
+const birth = item => artistInfo[item.en]?.[0] ?? Infinity;
+const workYear = item => Number(String(root(item).year).match(/\d{4}/)?.[0]) || Infinity;
+const yearCompare = (a,b) => (workYear(a)-workYear(b) || a.id-b.id);
+let orderedPhotos = [];
+function cardHTML(item, group) {
+  const main = root(item);
+  const others = group.filter(x=>x.id!==item.id);
+  return '<article class="work-card"><a class="card" href="#photo-'+item.id+'">'+picture(item.id)+'<span>'+[main.year||"創作年代待核",main.theme].join(" · ")+(saved.has(item.id)?" · 已收藏":"")+'</span><strong>'+main.title+'</strong></a>'+ (others.length?'<div class="view-links">其他視角 '+others.map(x=>'<a href="#photo-'+x.id+'">照片 '+label(x.id)+'</a>').join(" · ")+'</div>':'')+'</article>';
+}
+
 const $ = selector => document.querySelector(selector);
 const work = id => works[id - 1];
 const image = id => "images/" + id + ".jpg";
@@ -37,29 +79,32 @@ function toggle(set, key, id) {
   try { localStorage.setItem(key, JSON.stringify([...set])); } catch {}
 }
 $("#theme").innerHTML = '<option value="">所有主題</option>' + themes.map(theme => '<option>' + theme + '</option>').join("");
-const featuredArtists = [...new Set(works.map(item => item.artist).filter(Boolean))];
-$("#artists").innerHTML = '<details><summary>藝術家索引</summary>' + featuredArtists.map(artist => '<button type="button" data-artist="' + artist + '">' + artist + '</button>').join("") + '</details>';
-$("#artists").addEventListener("click", event => {
-  const artist = event.target.dataset.artist;
-  if (!artist) return;
-  $("#query").value = artist;
-  $("#theme").value = "";
-  $("#savedOnly").checked = false;
-  render();
+const featuredArtists = [...new Map(works.filter(x=>x.artist).sort((a,b)=>birth(a)-birth(b)||a.en.localeCompare(b.en)).map(x=>[x.artist,x])).values()];
+$("#artists").innerHTML = '<div class="artist-index"><button type="button" data-artist="">全部藝術家</button>'+featuredArtists.map(item=>'<button type="button" data-artist="'+item.artist+'">'+item.artist+' <small>'+(artistInfo[item.en]?.[0]||"")+'</small></button>').join("")+'<button type="button" data-artist="__unknown">作者待辨識</button></div>';
+$("#artists").addEventListener("click",event=>{
+ const button=event.target.closest("button[data-artist]");if(!button)return;
+ $("#query").value=button.dataset.artist==="__unknown"?"作者待辨識":button.dataset.artist;
+ $("#theme").value="";$("#savedOnly").checked=false;$("#sort").value="artist";render();
 });
-function render() {
-  const words = $("#query").value.toLowerCase().trim().split(/\s+/);
-  const theme = $("#theme").value;
-  const only = $("#savedOnly").checked;
-  const list = works.filter(item => {
-    const searchable = [item.title,item.artist,item.en,item.year,item.theme,item.id,label(item.id)].join(" ").toLowerCase();
-    return (!theme || item.theme === theme) && (!only || saved.has(item.id)) && words.every(word => searchable.includes(word));
-  });
-  if ($("#sort").value === "artist") list.sort((a,b) => (a.artist || "龘").localeCompare(b.artist || "龘", "zh-Hant"));
-  if ($("#sort").value === "year") list.sort((a,b) => (Number(a.year) || Infinity) - (Number(b.year) || Infinity));
-  $("#results").textContent = list.length ? list.length + " 張照片 · 共 " + works.length + " 張" : "沒有符合條件的照片。";
-  $("#progress").textContent = "已複習 " + reviewed.size + "／" + works.length + " 張";
-  $("#grid").innerHTML = list.map(item => '<a class="card" href="#photo-' + item.id + '">' + picture(item.id) + '<span>照片 ' + label(item.id) + ' · ' + (item.artist || item.theme) + (saved.has(item.id) ? ' · 已收藏' : '') + '</span><strong>' + item.title + '</strong></a>').join("");
+function render(){
+ const words=$("#query").value.toLowerCase().trim().split(/\s+/);
+ const theme=$("#theme").value,only=$("#savedOnly").checked,mode=$("#sort").value;
+ const list=works.filter(item=>{
+  const searchable=[item.title,item.artist||"作者待辨識",item.en,item.year,item.theme,item.id,label(item.id)].join(" ").toLowerCase();
+  return (!theme||item.theme===theme)&&(!only||saved.has(item.id))&&words.every(word=>searchable.includes(word));
+ });
+ const groups=new Map();for(const item of list){const key=parentId(item);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);}
+ const reps=[...groups.values()].map(group=>group.find(x=>x.id===parentId(x))||group[0]);
+ const sortArtist=(a,b)=>birth(a)-birth(b)||a.en.localeCompare(b.en)||yearCompare(a,b);
+ reps.sort(mode==="year"?yearCompare:mode==="photo"?(a,b)=>a.id-b.id:sortArtist);
+ $("#results").textContent=list.length?reps.length+" 組作品照片 · "+list.length+" 張／共 "+works.length+" 張":"沒有符合條件的照片。";
+ $("#progress").textContent="已複習 "+reviewed.size+"／"+works.length+" 張照片";
+ orderedPhotos=[];
+ const cards=items=>items.map(item=>{const group=groups.get(parentId(item)).sort((a,b)=>a.id-b.id);orderedPhotos.push(item.id,...group.filter(x=>x.id!==item.id).map(x=>x.id));return cardHTML(item,group);}).join("");
+ if(mode==="artist"){
+  const sections=new Map();for(const item of reps){const key=item.artist||"作者待辨識";if(!sections.has(key))sections.set(key,[]);sections.get(key).push(item);}
+  $("#grid").innerHTML=[...sections].map(([name,items])=>{const en=items[0].en,info=artistInfo[en];return '<section class="artist-chapter"><header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p></div><div class="artist-era">'+(info?info[0]+' 年生 · '+info[1]:"作者與年代待館方標籤確認")+'</div></header>'+(info?'<p class="artist-intro">'+info[2]+'</p>':'')+'<div class="grid">'+cards(items)+'</div></section>';}).join("");
+ }else{$("#grid").innerHTML='<div class="grid">'+cards(reps)+'</div>';}
 }
 $("#filters").addEventListener("submit", event => event.preventDefault());
 $("#filters").addEventListener("input", render);
@@ -95,12 +140,15 @@ function route() {
   $("#viewTitle").textContent = item.title;
   $("#viewMeta").textContent = "照片 " + label(id) + " · " + item.theme;
   $("#viewArtist").textContent = [item.artist,item.en,item.year].filter(Boolean).join(" · ") || "藝術家待查";
-  $("#viewNote").textContent = item.note || "從照片的色彩、線條與空間關係開始細看。";
+  $("#viewNote").textContent = item.note || "作品細讀待補；請以展場標籤確認題名、年代及媒材。";
+  const info = artistInfo[item.en];
+  $("#artistContext").innerHTML = info ? '<h3>藝術家脈絡</h3><p>'+info[1]+' · '+info[2]+'</p>' : "";
   $("#viewPrompt").textContent = prompts[themes.indexOf(item.theme)];
   const related = [item.related].flat();
   $("#related").innerHTML = related.length ? '其他視角　' + related.map(link).join(" · ") : '<a href="' + museum + '">館方展覽資料</a>';
-  $("#prev").disabled = id === 1;
-  $("#next").disabled = id === works.length;
+  const seq = orderedPhotos.includes(id) ? orderedPhotos : works.map(w=>w.id);
+  $("#prev").disabled = seq.indexOf(id) <= 0;
+  $("#next").disabled = seq.indexOf(id) >= seq.length-1;
   updateActions();
   if (!viewer.open) viewer.showModal();
   viewer.scrollTop = 0;
@@ -112,7 +160,9 @@ document.addEventListener("click", event => {
   }
 });
 function move(delta) {
-  if (work(current + delta)) location.replace("#photo-" + (current + delta));
+  const seq = orderedPhotos.includes(current) ? orderedPhotos : works.map(w=>w.id);
+  const next = seq[seq.indexOf(current)+delta];
+  if (next) location.replace("#photo-" + next);
 }
 $("#prev").onclick = () => move(-1);
 $("#next").onclick = () => move(1);
