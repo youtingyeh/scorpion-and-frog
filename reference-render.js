@@ -1,8 +1,8 @@
 /* v6 renderer; loaded before guide.js, called after its initialization. */
 function externalHTML(en){
- const items=externalWorks.filter(x=>x.artist===en && x!==baconPrototype);
+ const items=externalWorks.filter(x=>x.artist===en && x!==baconPrototype && !x.role);
  if(!items.length)return "";
- return '<section class="external-block"><h4>展外代表作品與本展對照</h4><p class="source-note">以下為延伸研究，非本次展品。僅嵌入已確認公開授權的圖像。</p>'+items.map(x=>'<article class="external-study"><div class="reference-pair"><figure><a href="#photo-'+x.id+'">'+picture(x.id)+'</a><figcaption>本展｜'+work(x.id).title+'</figcaption></figure><figure>'+(x.img?'<a href="'+x.url+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'+x.img+'" alt="'+x.en+'"></a>':'<a class="museum-reference" href="'+x.url+'" target="_blank" rel="noopener"><span>館藏原圖</span><strong>'+x.museum+' ↗</strong><small>請至館藏頁觀看原圖</small></a>')+'<figcaption>展外｜'+x.title+' · '+x.year+'</figcaption></figure></div><div class="reference-analysis"><h5>'+x.title+'</h5><p class="source-note">'+x.en+' · '+x.year+' · '+x.museum+'</p><p>'+x.note+'</p><a href="'+x.url+'" target="_blank" rel="noopener">館藏原始資料 ↗</a></div></article>').join("")+'</section>';
+ return '<section class="external-block"><h4>展外代表作品與本展對照</h4><p class="source-note">以下為延伸研究，非本次展品。僅嵌入已確認公開授權的圖像。</p>'+items.map(x=>'<article class="external-study"><div class="reference-pair"><figure><a href="#photo-'+x.id+'">'+picture(x.id)+'</a><figcaption>本展｜'+work(x.id).title+'</figcaption></figure><figure>'+(x.img?'<a href="'+x.url+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'+x.img+'" alt="'+x.en+'"></a>':'<a class="museum-reference" href="'+x.url+'" target="_blank" rel="noopener"><span>館藏原圖</span><strong>'+x.museum+' ↗</strong><small>請至館藏頁觀看原圖</small></a>')+'<figcaption>展外｜'+x.title+' · '+x.year+'</figcaption></figure></div><div class="reference-analysis"><h5>'+x.title+'</h5><p class="source-note">'+x.en+' · '+x.year+' · '+x.museum+'</p><p>'+x.note+'</p><a href="'+x.url+'" target="_blank" rel="noopener">館藏原始資料 ↗</a>'+(x.imageSource?'<p class="source-note"><a href="'+x.imageSource+'" target="_blank" rel="noopener">圖像來源 ↗</a></p>':'')+'</div></article>').join("")+'</section>';
 }
 
 function prototypeFigure(){
@@ -29,3 +29,8 @@ function initReferenceStudies(){
  document.querySelector("#blurLevel").addEventListener("input",e=>{const v=Number(e.target.value);document.querySelector("#blurPhoto").style.filter="blur("+v+"px)";document.querySelector("#blurValue").textContent=v+" px";});
 }
 document.addEventListener("error",e=>{const el=e.target;if(el instanceof HTMLImageElement && el.closest(".reference-pair,.prototype-figure")){const a=el.closest("a");if(a&&a.href.startsWith("https://")){a.className="museum-reference";a.textContent="圖像暫無法載入，前往館藏原圖 ↗";}}},true);
+
+function additionalPrototypeHTML(id){
+ const x=additionalReferences.find(a=>a.id===id&&a.role);if(!x)return "";
+ return '<section class="prototype-study"><h5>原始圖像與本展作品</h5><div class="reference-pair"><figure><a href="#photo-'+id+'">'+picture(id)+'</a><figcaption>本展作品｜'+work(id).title+'</figcaption></figure><figure class="prototype-figure"><a href="'+x.url+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'+x.img+'" alt="'+x.creator+' '+x.title+'"></a><figcaption><strong>'+x.role+' · 非本展展品</strong><br>'+x.creator+'｜'+x.title+' · '+x.year+'<br><a href="'+x.imageSource+'" target="_blank" rel="noopener">圖像來源 ↗</a></figcaption></figure></div><p>'+x.note+'</p><a href="'+x.url+'" target="_blank" rel="noopener">原作館藏資料 ↗</a></section>';
+}
