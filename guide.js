@@ -73,7 +73,7 @@ const corrections={
   59:{title:"荷塘白鶴",artist:"常玉",en:"Sanyu"},
   61:{title:"男人與女人（擁抱）"},
   63:{title:"美洲獅襲擊犬",artist:"查爾斯・雷",en:"Charles Ray"},
-  1:{title:"側臥女人",artist:"查爾斯・雷",en:"Charles Ray"},
+  1:{title:"側臥女人",artist:"查爾斯・雷",en:"Charles Ray",year:"2018"},
   2:{title:"兩支蠟燭"},
   3:{title:"白焰之一"},
   4:{title:"無題",year:"1955"},
@@ -154,7 +154,9 @@ function toggle(set, key, id) {
   try { localStorage.setItem(key, JSON.stringify([...set])); } catch {}
 }
 $("#theme").innerHTML = '<option value="">所有主題</option>' + themes.map(theme => '<option>' + theme + '</option>').join("");
-const featuredArtists = [...new Map(works.filter(x=>x.artist).sort((a,b)=>birth(a)-birth(b)||a.en.localeCompare(b.en)).map(x=>[x.artist,x])).values()];
+const unmatchedArtists={"Master of the Magdalene Legend":["抹大拉的馬利亞傳匿名畫家","奧地利的瑪格麗特畫像（約1495）",1],"Auguste Rodin":["奧古斯特・羅丹","伊麗絲，眾神的信使（無頭習作，大型版）",17],"Lucian Freud":["盧西安・佛洛伊德","法蘭西斯・培根（兩件素描）",16],"Thomas Schütte":["湯瑪斯・舒特","青銅女子第7號（2001）",6]};
+const noPhotoItems=Object.entries(unmatchedArtists).map(([en,[artist,title,point]])=>({artist,en,title,point}));
+const featuredArtists=[...new Map([...works.filter(x=>x.artist),...noPhotoItems].map(x=>[x.artist,x])).values()].sort((a,b)=>birth(a)-birth(b)||a.en.localeCompare(b.en));
 $("#artists").innerHTML = '<div class="artist-index"><button type="button" data-artist="">全部藝術家</button>'+featuredArtists.map(item=>'<button type="button" data-artist="'+item.artist+'">'+item.artist+' <small>'+(artistInfo[item.en]?.[0]||"")+'</small></button>').join("")+'<button type="button" data-artist="__unknown">作者待辨識</button></div>';
 $("#artists").addEventListener("click",event=>{
  const button=event.target.closest("button[data-artist]");if(!button)return;
@@ -172,13 +174,15 @@ function render(){
  const reps=[...groups.values()].map(group=>group.find(x=>x.id===parentId(x))||group[0]);
  const sortArtist=(a,b)=>birth(a)-birth(b)||a.en.localeCompare(b.en)||yearCompare(a,b);
  reps.sort(mode==="year"?yearCompare:mode==="photo"?(a,b)=>a.id-b.id:sortArtist);
- $("#results").textContent=list.length?reps.length+" 組作品照片 · "+list.length+" 張／共 "+works.length+" 張":"沒有符合條件的照片。";
+ $("#results").textContent=list.length?reps.length+" 組作品照片 · "+list.length+" 張／共 "+works.length+" 張":"沒有符合條件的已配對照片；若為未配對藝術家，仍可閱讀其章節。";
  $("#progress").textContent="已複習 "+reviewed.size+"／"+works.length+" 張照片";
  orderedPhotos=[];
  const cards=items=>items.map(item=>{const group=groups.get(parentId(item)).sort((a,b)=>a.id-b.id);orderedPhotos.push(item.id,...group.filter(x=>x.id!==item.id).map(x=>x.id));return cardHTML(item,group);}).join("");
  if(mode==="artist"){
   const sections=new Map();for(const item of reps){const key=item.artist||"作者待辨識";if(!sections.has(key))sections.set(key,[]);sections.get(key).push(item);}
-  $("#grid").innerHTML=[...sections].map(([name,items])=>{const en=items[0].en,info=artistInfo[en];return '<section class="artist-chapter"><header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p></div><div class="artist-era">'+(info?(en==="Jacob Cornelisz van Oostsanen"?"約":"")+info[0]+(en==="Artist of the Bruges School"?" 年左右活躍 · ":" 年生 · ")+info[1]:"作者與年代待館方標籤確認")+'</div></header>'+(info?'<p class="artist-intro">'+info[2]+'</p>':'')+careerHTML(en)+'<h4 class="section-label">作品照片</h4><div class="grid">'+cards(items)+'</div></section>';}).join("");
+  for(const entry of noPhotoItems){if(!theme&&!only&&words.every(word=>[entry.artist,entry.en,entry.title].join(" ").toLowerCase().includes(word))) sections.set(entry.artist,[]);}
+  const chapters=[...sections].sort(([an,a],[bn,b])=>{const x=a[0]||noPhotoItems.find(i=>i.artist===an),y=b[0]||noPhotoItems.find(i=>i.artist===bn);return birth(x)-birth(y)||x.en.localeCompare(y.en);});
+  $("#grid").innerHTML=chapters.map(([name,items])=>{const entry=items[0]||noPhotoItems.find(i=>i.artist===name),en=entry.en,info=artistInfo[en];return '<section class="artist-chapter"><header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p></div><div class="artist-era">'+(info?(en==="Jacob Cornelisz van Oostsanen"?"約":"")+info[0]+(["Artist of the Bruges School","Master of the Magdalene Legend"].includes(en)?" 年左右活躍 · ":" 年生 · ")+info[1]:"作者與年代待館方標籤確認")+'</div></header>'+(info?'<p class="artist-intro">'+info[2]+'</p>':'')+careerHTML(en)+(items.length?'<h4 class="section-label">作品照片</h4><div class="grid">'+cards(items)+'</div>':'<h4 class="section-label">館方確認展品</h4><p>'+entry.title+'</p><p class="source-note">照片尚待配對 · <a href="'+officialGuide.find(p=>p.n===entry.point).url+'" target="_blank" rel="noopener">館方導覽點 '+entry.point+' ↗</a></p>')+'</section>';}).join("");
  }else{$("#grid").innerHTML='<div class="grid">'+cards(reps)+'</div>';}
 }
 $("#filters").addEventListener("submit", event => event.preventDefault());
