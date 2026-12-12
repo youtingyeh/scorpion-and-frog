@@ -254,3 +254,28 @@ const deepComparisons = [
     ]
   }
 ];
+
+const baconPrototype={
+  "artist": "Francis Bacon",
+  "id": 40,
+  "title": "教宗英諾森十世肖像",
+  "en": "Portrait of Pope Innocent X",
+  "creator": "迪亞哥・委拉斯奎茲（Diego Velázquez）",
+  "year": "約1649–1650",
+  "museum": "Galleria Doria Pamphilj，羅馬",
+  "url": "https://www.doriapamphilj.it/en/portfolio/velazquez/",
+  "img": "https://upload.wikimedia.org/wikipedia/commons/1/16/Diego_Vel%C3%A1zquez_-_Portrait_of_Innocent_X_-_WGA24443.jpg",
+  "imageSource": "https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_-_Portrait_of_Innocent_X_-_WGA24443.jpg",
+  "role": "藝術史原型・非本展展品",
+  "note": "委拉斯奎茲以紅色衣袍、白色法衣、金飾座椅與手中文書建立教宗的制度身分；直視觀者的眼神卻使人物不只是權力象徵。培根1961年的《教宗習畫之六》保留坐姿及座椅的形式線索，轉而以變形的頭部及不穩定的空間處理權威形象。梵蒂岡博物館指出，培根透過攝影複製品研究委拉斯奎茲的原作。丁托列托的樞機主教肖像是本展策展並置，並非培根此系列直接引用的畫作。"
+};
+externalWorks.push(baconPrototype);
+deepComparisons[0].title="從委拉斯奎茲到培根：教宗肖像的改寫與丁托列托的策展對照";
+deepComparisons[0].sections=[
+["一、先辨認三幅作品的關係","委拉斯奎茲約1649–1650年的《教宗英諾森十世肖像》是培根教宗系列的藝術史原型；培根《教宗習畫之六》為1961年國巨基金會藏品。丁托列托約1562–1563年的樞機主教肖像是本展另選的比較對象。它早於委拉斯奎茲，但不能據此推論培根直接引用它。"],
+["二、原型的技法：紅色、材質與凝視","委拉斯奎茲以不同明度的紅色連結背景、帽子及絲質衣袍，再以白衣和手中的文書建立視覺對比。金色座椅、雙手與文書指示身分；銳利的眼神讓正式肖像保留個人的警覺。衣服和身體既是繪畫形體，也承載教宗制度權威。"],
+["三、培根如何改寫原型","培根並不重新寫生英諾森十世，而是從原畫的攝影複製品出發，保留端坐人物與座椅的框架，減弱可識別的服飾細節，讓頭部與筆觸產生衝突。與原作相比，1961年的作品不再以完整雙手及文書確立身分。不能用其他著名的尖叫教宗版本代替本展第六號習畫。"],
+["四、為什麼館方選擇丁托列托並置？","樞機主教的正面或近正面姿勢、衣袍與可見雙手，提供文藝復興權威肖像的另一例。它能與培根比較穩定輪廓和扭曲形體、宗教身分的可見性與模糊化；但比較是策展閱讀，不是已證實的直接創作來源。"],
+["五、比較結論","委拉斯奎茲與培根的關係是原型與反覆改寫；丁托列托與培根的關係是展場中的跨時代並置。前者回答培根從何處取得形式，後者回答相近肖像格式如何因藝術史語境改變而產生不同意義。"]
+];
+deepComparisons[0].sources=[["培根作品全集：Study for a Pope VI","https://www.francis-bacon.com/artworks/paintings/study-pope-vi"],["梵蒂岡博物館：同系列第二號及其原型","https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/collezione-d_arte-contemporanea/sala-30--gran-bretagna/francis-bacon--study-for-velazquez-pope-ii.html"],["委拉斯奎茲原作館藏","https://www.doriapamphilj.it/en/portfolio/velazquez/"],["圖像來源・Public Domain Mark",baconPrototype.imageSource],["本展官方導覽第12點","https://tgm-go.com.tw/zh-tw/tours/v22upa16vx8tejbdnk1bmdk8/point/jsmhrgppxfinzqgh23rord6l"]];
