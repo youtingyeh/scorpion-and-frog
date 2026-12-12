@@ -561,3 +561,226 @@ const careerReferences=[
     "note": "人物系列與離開法國的親友記憶有關；狹長形體及物件間距與晚期空間雕塑形成對照。"
   }
 ];
+
+careerReferences.push(...[
+  {
+    "artist": "Piet Mondrian",
+    "stage": 1,
+    "title": "灰色的樹",
+    "year": "1911",
+    "museum": "Kunstmuseum Den Haag",
+    "url": "https://www.kunstmuseum.nl/en/collection/grey-tree",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Gray_Tree_1911.jpg?width=800",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Gray_Tree_1911.jpg",
+    "note": "樹幹及枝條仍可辨認，但弧線與灰階分面共同壓縮深度。與本展1930年構圖比較，可辨認自然輪廓如何讓位給正交線與自主色面。"
+  },
+  {
+    "artist": "Pablo Picasso",
+    "stage": 0,
+    "title": "盲人的餐食",
+    "year": "1903",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/488596",
+    "img": "",
+    "imageSource": "",
+    "note": "冷藍調、拉長身體及手與餐具的關係，使日常飲食具有近似宗教儀式的形式。相較本展1938年肖像，這裡仍以完整人體及物件關係組織空間。"
+  },
+  {
+    "artist": "Pablo Picasso",
+    "stage": 1,
+    "title": "馬戲藝人一家",
+    "year": "1905",
+    "museum": "National Gallery of Art",
+    "url": "https://www.nga.gov/artworks/46665-family-saltimbanques",
+    "img": "",
+    "imageSource": "",
+    "note": "人物共處荒地，卻以姿態和間距保持分離。玫瑰色調並不意味情緒必然歡快；與藍色時期比較人物關係如何由單人向群像擴展。"
+  },
+  {
+    "artist": "Pablo Picasso",
+    "stage": 2,
+    "title": "我的美人（Ma Jolie）",
+    "year": "1911–1912",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/79051",
+    "img": "",
+    "imageSource": "",
+    "note": "相近褐灰色分面、文字及樂器線索，使觀者必須重建題材。這是分析立體主義的例子，和本展1938年仍可辨認的變形肖像並不屬同一階段。"
+  },
+  {
+    "artist": "Pablo Picasso",
+    "stage": 4,
+    "title": "宮女（瑪麗亞・阿古斯蒂娜與小公主）",
+    "year": "1957",
+    "museum": "Museu Picasso Barcelona",
+    "url": "https://museupicassobcn.cat/en/collection/artwork/las-meninas-maria-agustina-sarmiento-and-infanta-margarita-maria-0",
+    "img": "",
+    "imageSource": "",
+    "note": "以委拉斯奎茲《宮女》局部人物為母題重新安排形體。比較古典畫的後期改寫與培根教宗系列，可辨認兩種不同的藝術史引用。"
+  },
+  {
+    "artist": "Mark Rothko",
+    "stage": 0,
+    "title": "地鐵入口",
+    "year": "1938",
+    "museum": "Kate Rothko Prizel 收藏（出版資料）",
+    "url": "https://aaeportal.com/?id=56327",
+    "img": "",
+    "imageSource": "",
+    "note": "狹長柱體與人物共同界定城市空間；相較成熟色域，仍保有具象人物，但垂直結構和色面關係已可獨立觀察。"
+  },
+  {
+    "artist": "Mark Rothko",
+    "stage": 1,
+    "title": "海邊緩慢的漩渦",
+    "year": "1944",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/79691",
+    "img": "",
+    "imageSource": "",
+    "note": "有機輪廓與線條仍占據畫面，介於神話意象與抽象之間。與1951年本展作品對讀，觀察可辨認形態如何讓位給大面積色域。"
+  },
+  {
+    "artist": "Mark Rothko",
+    "stage": 3,
+    "title": "無題（黑與灰系列）",
+    "year": "1969–1970",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/79611",
+    "img": "",
+    "imageSource": "",
+    "note": "近黑與灰的色域形成不同於早期暖色作品的邊界和比例；不以暗色推定作者心理狀態。"
+  },
+  {
+    "artist": "Louise Bourgeois",
+    "stage": 1,
+    "title": "小女孩（Fillette）",
+    "year": "1968",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/81418",
+    "img": "",
+    "imageSource": "",
+    "note": "以乳膠及石膏塑造懸吊的有機形態，將柔軟肉身聯想與雕塑材料結合；和晚期蜘蛛、織物研究材料與身體關係的變化。"
+  },
+  {
+    "artist": "Andy Warhol",
+    "stage": 0,
+    "title": "追憶逝去的鞋",
+    "year": "約1955",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/17459",
+    "img": "",
+    "imageSource": "",
+    "note": "商業插畫中的墨線轉印使手繪線條可被複製；後來網版印刷放大了同一影像的重複與色彩變體。兩種印刷方法不可混稱。"
+  },
+  {
+    "artist": "David Hockney",
+    "stage": 0,
+    "title": "更大的水花",
+    "year": "1967",
+    "museum": "Tate（霍克尼基金會年表）",
+    "url": "https://www.thedavidhockneyfoundation.org/chronology/1967",
+    "img": "",
+    "imageSource": "",
+    "note": "以靜止的大色面對照短暫水花，研究水的透明、反射與動態。此件應放在1960年代加州階段（原分期標題過窄，已修正）。"
+  },
+  {
+    "artist": "Egon Schiele",
+    "stage": 0,
+    "title": "裝飾性背景前的花卉",
+    "year": "1908",
+    "museum": "Leopold Museum",
+    "url": "https://onlinecollection.leopoldmuseum.org/en/object/548/",
+    "img": "",
+    "imageSource": "",
+    "note": "方形畫幅與裝飾背景體現分離派環境，與本展1912–1913年人體輪廓及大量留白對比，觀察風格如何走向獨立。"
+  },
+  {
+    "artist": "Gustav Klimt",
+    "stage": 2,
+    "title": "持扇女子",
+    "year": "1917–1918",
+    "museum": "私人收藏；Belvedere 展覽研究",
+    "url": "https://www.belvedere.at/en/lady-fan",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Gustav_Klimt_-_Dame_mit_F%C3%A4cher.jpeg?width=800",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Dame_mit_F%C3%A4cher.jpeg",
+    "note": "背景花鳥及裝飾圖樣融合東亞圖像興趣；和本展1897–1898年肖像比較，觀察具象人物與平面背景的關係。"
+  },
+  {
+    "artist": "Jacopo Tintoretto",
+    "stage": 0,
+    "title": "聖馬可解救奴隸的奇蹟",
+    "year": "1548",
+    "museum": "Gallerie dell’Accademia",
+    "url": "https://www.gallerieaccademia.it/opera/san-marco-libera-uno-schiavo/",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Tintoretto_-_Miracle_of_the_Slave.jpg?width=800",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Tintoretto_-_Miracle_of_the_Slave.jpg",
+    "note": "俯衝的聖徒與地面人物的不同縮短方向，使敘事依賴空間動勢。相較本展樞機主教肖像，公共敘事與個人權威使用不同構圖。"
+  },
+  {
+    "artist": "Artemisia Gentileschi",
+    "stage": 0,
+    "title": "蘇珊娜與長老",
+    "year": "1610",
+    "museum": "Schloss Weißenstein；Smarthistory 研究",
+    "url": "https://smarthistory.org/artemisia-gentileschi-susanna-elders/",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Susanna_and_the_Elders_(1610)%2C_Artemisia_Gentileschi.jpg?width=800",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Susanna_and_the_Elders_(1610)%2C_Artemisia_Gentileschi.jpg",
+    "note": "身體轉向及上方人物的逼近構成敘事張力，和本展沉思人物比較肢體姿態如何傳達不同處境。"
+  },
+  {
+    "artist": "Artemisia Gentileschi",
+    "stage": 1,
+    "title": "猶滴斬殺荷羅浮尼",
+    "year": "約1620",
+    "museum": "Uffizi",
+    "url": "https://www.uffizi.it/en/artworks/judith-beheading-holofernes",
+    "img": "",
+    "imageSource": "",
+    "note": "光線、交疊手臂及身體重量把聖經故事轉為具體行動；比較本展抹大拉馬利亞的單人構圖，不以暴力場景概括整個生涯。"
+  },
+  {
+    "artist": "Artemisia Gentileschi",
+    "stage": 2,
+    "title": "蘇珊娜與長老（王室收藏版本）",
+    "year": "1630年代末",
+    "museum": "Royal Collection Trust",
+    "url": "https://www.rct.uk/about/news-and-features/lost-artemisia-gentileschi-painting-rediscovered-in-the-royal-collection",
+    "img": "",
+    "imageSource": "",
+    "note": "王室收藏重新歸屬的晚期作品，與1610年同題畫相隔近三十年，適合研究同一題材如何因委託及創作經驗重新安排。"
+  },
+  {
+    "artist": "Adriaen Coorte",
+    "stage": 1,
+    "title": "蘆筍靜物",
+    "year": "1697",
+    "museum": "Rijksmuseum",
+    "url": "https://www.rijksmuseum.nl/en/stories/one-hundred-masterpieces/story/still-life-asparagus",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Adriaen_Coorte_-_Still-Life_with_Asparagus_-_WGA05212.jpg?width=800",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Adriaen_Coorte_-_Still-Life_with_Asparagus_-_WGA05212.jpg",
+    "note": "少數物件、石台及暗背景形成簡潔構圖；蘆筍的長軸與本展瓷碗和草莓的圓形節奏形成不同方向性。"
+  },
+  {
+    "artist": "Hiroshi Sugimoto",
+    "stage": 0,
+    "title": "印第安納州戈申",
+    "year": "1980",
+    "museum": "東京都現代美術館",
+    "url": "https://mot-collection-search.jp/en/shiryo/4307/",
+    "img": "",
+    "imageSource": "",
+    "note": "整場電影的曝光累積成明亮銀幕，將時間轉成單幅照片；與本展蠟像攝影比較，攝影真實感可源於不同製作條件。"
+  },
+  {
+    "artist": "Hiroshi Sugimoto",
+    "stage": 1,
+    "title": "海景系列",
+    "year": "1980年起",
+    "museum": "森美術館研究展",
+    "url": "https://www.mori.art.museum/en/exhibitions/stars/07/index.html",
+    "img": "",
+    "imageSource": "",
+    "note": "海天分界置於畫面中部，節制具體地理線索，讓不同時間與地點的觀看可以互相比較。此為系列參照，非單件作品。"
+  }
+]);
