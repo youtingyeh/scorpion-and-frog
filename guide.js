@@ -57,6 +57,7 @@ const artistInfo = {
 // Confirmed or strongly matched against the numbered official tour;
 // descriptive titles remain for photographs without a confident match.
 const corrections={
+  1:{title:"側臥女人",artist:"查爾斯・雷",en:"Charles Ray",year:"2018"},
   2:{title:"兩支蠟燭"},
   3:{title:"白焰之一"},
   4:{title:"無題",year:"1955"},
@@ -83,6 +84,7 @@ const corrections={
   43:{year:"1968"}
 };
 Object.assign(artistInfo,{
+ "Charles Ray":[1953,"當代雕塑","透過尺度調整、精密製作與材料反射，讓平常的人體姿態成為對觀看與再現的研究。"],
  "Jacob Cornelisz van Oostsanen":[1472,"北方文藝復興","約1472年生。宗教敘事將多人物、遠景與象徵細節納入同一畫面；可對照文藝復興後期對人物姿態與空間的不同處理。"],
  "Thomas Schütte":[1954,"當代雕塑","在人物模型、建築構想和大型鑄造雕塑之間工作，以扭曲、尺度與材質重新檢驗人體的再現。"],
  "Maurizio Cattelan":[1960,"當代觀念藝術","透過寫實造型、荒謬情境和展示制度，揭露權威與藝術世界本身的矛盾。"],
@@ -91,6 +93,15 @@ Object.assign(artistInfo,{
 for(const item of works) if(corrections[item.id]) Object.assign(item,corrections[item.id]);
 for(const item of works) if(typeof item.related==="number"){const p=works[item.related-1];if(p){item.artist=p.artist;item.en=p.en;item.year=p.year;}}
 
+// Expand content without requiring a modal for the artist's career.
+function careerHTML(en){
+ const data=careerStudies[en];if(!data)return "";
+ return '<section class="career-block"><h4>創作時期與本展作品</h4><div class="career-periods">'+data.periods.map(([years,title,body,ids])=>'<article class="career-stage'+(ids.length?' has-exhibit':'')+'"><span class="period-years">'+years+'</span><div><h5>'+title+'</h5><p>'+body+'</p>'+(ids.length?'<div class="stage-works"><strong>本展照片</strong> '+ids.map(link).join(" · ")+'</div>':'')+'</div></article>').join("")+'</div><p class="source-note">分期為本站整理，非藝術家或館方的固定分類。 <a href="'+data.source+'" target="_blank" rel="noopener">研究參考 ↗</a></p></section>';
+}
+function studyHTML(id){
+ const data=workStudies[id];if(!data)return "";
+ return '<section class="work-study"><h3>'+data[0]+'</h3><h4>畫面與技法</h4><p>'+data[1]+'</p><h4>藝術史與比較</h4><p>'+data[2]+'</p><p class="source-note">本站解讀；作品名稱與年代請以館方標籤為準。</p></section>';
+}
 const parentId = item => typeof item.related === "number" && works[item.related-1] ? item.related : item.id;
 const root = item => works[parentId(item)-1];
 const birth = item => artistInfo[item.en]?.[0] ?? Infinity;
@@ -145,12 +156,13 @@ function render(){
  const cards=items=>items.map(item=>{const group=groups.get(parentId(item)).sort((a,b)=>a.id-b.id);orderedPhotos.push(item.id,...group.filter(x=>x.id!==item.id).map(x=>x.id));return cardHTML(item,group);}).join("");
  if(mode==="artist"){
   const sections=new Map();for(const item of reps){const key=item.artist||"作者待辨識";if(!sections.has(key))sections.set(key,[]);sections.get(key).push(item);}
-  $("#grid").innerHTML=[...sections].map(([name,items])=>{const en=items[0].en,info=artistInfo[en];return '<section class="artist-chapter"><header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p></div><div class="artist-era">'+(info?(en==="Jacob Cornelisz van Oostsanen"?"約":"")+info[0]+' 年生 · '+info[1]:"作者與年代待館方標籤確認")+'</div></header>'+(info?'<p class="artist-intro">'+info[2]+'</p>':'')+'<div class="grid">'+cards(items)+'</div></section>';}).join("");
+  $("#grid").innerHTML=[...sections].map(([name,items])=>{const en=items[0].en,info=artistInfo[en];return '<section class="artist-chapter"><header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p></div><div class="artist-era">'+(info?(en==="Jacob Cornelisz van Oostsanen"?"約":"")+info[0]+' 年生 · '+info[1]:"作者與年代待館方標籤確認")+'</div></header>'+(info?'<p class="artist-intro">'+info[2]+'</p>':'')+careerHTML(en)+'<h4 class="section-label">作品照片</h4><div class="grid">'+cards(items)+'</div></section>';}).join("");
  }else{$("#grid").innerHTML='<div class="grid">'+cards(reps)+'</div>';}
 }
 $("#filters").addEventListener("submit", event => event.preventDefault());
 $("#filters").addEventListener("input", render);
-$("#comparisons").innerHTML = comparisons.map(([a,b,title,note]) => '<article class="comparison"><div class="pair"><a href="#photo-' + a + '">' + picture(a) + '</a><a href="#photo-' + b + '">' + picture(b) + '</a></div><h3>' + title + '</h3><p>' + note + '</p></article>').join("");
+$("#comparisons").innerHTML = comparisons.map(([a,b,title,note]) => '<article class="comparison" id="compare-'+a+'-'+b+'"><h3>' + title + '</h3><div class="pair"><a href="#photo-' + a + '">' + picture(a) + '<span>'+work(a).artist+'｜'+work(a).title+'</span></a><a href="#photo-' + b + '">' + picture(b) + '<span>'+work(b).artist+'｜'+work(b).title+'</span></a></div><p>' + note + '</p></article>').join("");
+$("#officialPoints").innerHTML=officialGuide.map(p=>'<article class="official-point"><span class="period-years">導覽點 '+String(p.n).padStart(2,"0")+' · 展覽室 D</span><h3>'+p.t+'</h3><p>'+p.names+'</p><div class="official-photos">'+p.ids.map(id=>'<a href="#photo-'+id+'">'+picture(id)+'<span>'+work(id).title+'</span></a>').join("")+'</div><a href="'+p.url+'" target="_blank" rel="noopener">館方原始導覽 ↗</a></article>').join("");
 $("#timeline").innerHTML = eras.map(([title,note,ids]) => '<article><h3>' + title + '</h3><p>' + note + '</p><ul>' + ids.map(id => '<li>' + link(id) + '</li>').join("") + '</ul></article>').join("");
 $("#color").addEventListener("input", event => {
   $("#level").value = event.target.value + "%";
@@ -183,10 +195,11 @@ function route() {
   $("#viewMeta").textContent = "照片 " + label(id) + " · " + item.theme;
   $("#viewArtist").textContent = [item.artist,item.en,item.year].filter(Boolean).join(" · ") || "藝術家待查";
   $("#viewNote").textContent = item.note || "作品細讀待補；請以展場標籤確認題名、年代及媒材。";
+  $("#workStudy").innerHTML=studyHTML(parentId(item));
   const info = artistInfo[item.en];
   $("#artistContext").innerHTML = info ? '<h3>藝術家脈絡</h3><p>'+info[1]+' · '+info[2]+'</p>' : "";
   $("#viewPrompt").textContent = prompts[themes.indexOf(item.theme)];
-  const related = [item.related].flat();
+  const related = works.filter(x=>x.id!==id&&parentId(x)===parentId(item)).map(x=>x.id);
   $("#related").innerHTML = related.length ? '其他視角　' + related.map(link).join(" · ") : '<a href="' + museum + '">館方展覽資料</a>';
   const seq = orderedPhotos.includes(id) ? orderedPhotos : works.map(w=>w.id);
   $("#prev").disabled = seq.indexOf(id) <= 0;
