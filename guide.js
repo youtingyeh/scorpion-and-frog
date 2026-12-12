@@ -163,6 +163,14 @@ $("#artists").addEventListener("click",event=>{
  $("#query").value=button.dataset.artist==="__unknown"?"作者待辨識":button.dataset.artist;
  $("#theme").value="";$("#savedOnly").checked=false;$("#sort").value="artist";render();
 });
+function inlineWorkHTML(item,group){
+ const main=root(item),data=workStudies[main.id],others=group.filter(x=>x.id!==item.id);
+ return '<article class="artist-reader" id="art-'+main.id+'"><header><span class="period-years">本展作品 · '+(main.year||"年代待核")+' · '+main.theme+'</span><h4>'+main.title+'</h4></header><div class="reader-visual"><figure><a href="#photo-'+item.id+'">'+picture(item.id)+'</a><figcaption>展場照片 '+label(item.id)+' · 點擊查看大圖與收藏</figcaption></figure>'+(others.length?'<div class="view-links">其他視角 '+others.map(x=>'<a href="#photo-'+x.id+'">照片 '+label(x.id)+'</a>').join(" · ")+'</div>':'')+'</div><div class="reader-text">'+(data?'<section><h5>一、畫面細讀與技法</h5><p>'+data[1]+'</p></section><section><h5>二、藝術史脈絡與比較</h5><p>'+data[2]+'</p></section>':'<section><h5>觀看與辨識</h5><p>'+(main.note||"作品解析尚待核對；請以館方標籤確認作品資料。")+'</p></section>')+'<a href="#photo-'+item.id+'">開啟大圖與詳細資料 ↗</a></div></article>';
+}
+function chooseArtist(name){
+ $("#query").value=name==="作者待辨識"?"作者待辨識":name;
+ $("#theme").value="";$("#savedOnly").checked=false;$("#sort").value="artist";render();
+}
 function render(){
  const words=$("#query").value.toLowerCase().trim().split(/\s+/);
  const theme=$("#theme").value,only=$("#savedOnly").checked,mode=$("#sort").value;
@@ -176,15 +184,28 @@ function render(){
  reps.sort(mode==="year"?yearCompare:mode==="photo"?(a,b)=>a.id-b.id:sortArtist);
  $("#results").textContent=list.length?reps.length+" 組作品照片 · "+list.length+" 張／共 "+works.length+" 張":"沒有符合條件的已配對照片；若為未配對藝術家，仍可閱讀其章節。";
  $("#progress").textContent="已複習 "+reviewed.size+"／"+works.length+" 張照片";
+ for(const b of $("#artists").querySelectorAll("button[data-artist]")) b.setAttribute("aria-pressed",String((b.dataset.artist==="__unknown"?"作者待辨識":b.dataset.artist)===$("#query").value));
  orderedPhotos=[];
- const cards=items=>items.map(item=>{const group=groups.get(parentId(item)).sort((a,b)=>a.id-b.id);orderedPhotos.push(item.id,...group.filter(x=>x.id!==item.id).map(x=>x.id));return cardHTML(item,group);}).join("");
+ const cards=(items,reading=false)=>items.map(item=>{const group=groups.get(parentId(item)).sort((a,b)=>a.id-b.id);orderedPhotos.push(item.id,...group.filter(x=>x.id!==item.id).map(x=>x.id));return reading?inlineWorkHTML(item,group):cardHTML(item,group);}).join("");
  if(mode==="artist"){
   const sections=new Map();for(const item of reps){const key=item.artist||"作者待辨識";if(!sections.has(key))sections.set(key,[]);sections.get(key).push(item);}
-  for(const entry of noPhotoItems){if(!theme&&!only&&words.every(word=>[entry.artist,entry.en,entry.title].join(" ").toLowerCase().includes(word))) sections.set(entry.artist,[]);}
+  for(const entry of noPhotoItems){if(!theme&&!only&&words.every(word=>[entry.artist,entry.en,entry.title].join(" ").toLowerCase().includes(word))&&!sections.has(entry.artist))sections.set(entry.artist,[]);}
   const chapters=[...sections].sort(([an,a],[bn,b])=>{const x=a[0]||noPhotoItems.find(i=>i.artist===an),y=b[0]||noPhotoItems.find(i=>i.artist===bn);return birth(x)-birth(y)||x.en.localeCompare(y.en);});
-  $("#grid").innerHTML=chapters.map(([name,items])=>{const entry=items[0]||noPhotoItems.find(i=>i.artist===name),en=entry.en,info=artistInfo[en];return '<section class="artist-chapter"><header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p></div><div class="artist-era">'+(info?(en==="Jacob Cornelisz van Oostsanen"?"約":"")+info[0]+(["Artist of the Bruges School","Master of the Magdalene Legend"].includes(en)?" 年左右活躍 · ":" 年生 · ")+info[1]:"作者與年代待館方標籤確認")+'</div></header>'+(info?'<p class="artist-intro">'+info[2]+'</p>':'')+careerHTML(en)+(items.length?'<h4 class="section-label">作品照片</h4><div class="grid">'+cards(items)+'</div>':'<h4 class="section-label">館方確認展品</h4><p>'+entry.title+'</p><p class="source-note">照片尚待配對 · <a href="'+officialGuide.find(p=>p.n===entry.point).url+'" target="_blank" rel="noopener">館方導覽點 '+entry.point+' ↗</a></p>')+(typeof externalHTML==='function'?externalHTML(en):'')+'</section>';}).join("");
- }else{$("#grid").innerHTML='<div class="grid">'+cards(reps)+'</div>';}
+  const reading=chapters.length===1;
+  $("#grid").classList.toggle("artist-overview",!reading);
+  $("#grid").classList.toggle("artist-reading",reading);
+  $("#grid").innerHTML=chapters.map(([name,items])=>{
+   const entry=items[0]||noPhotoItems.find(i=>i.artist===name),en=entry.en,info=artistInfo[en];
+   const epoch=info?(en==="Jacob Cornelisz van Oostsanen"?"約":"")+info[0]+(["Artist of the Bruges School","Master of the Magdalene Legend"].includes(en)?" 年左右活躍 · ":" 年生 · ")+info[1]:"作者與年代待館方標籤確認";
+   const head='<header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p></div><div class="artist-era">'+epoch+'</div></header>';
+   const overview=reading?'<button class="artist-open" type="button" data-open-artist="">← 返回全部藝術家</button>':'<button class="artist-open" type="button" data-open-artist="'+name+'">閱讀藝術家專章 →</button>';
+   const exhibit=items.length?'<h4 class="section-label">本展作品</h4><div class="'+(reading?'work-reading-list':'grid')+'">'+cards(items,reading)+'</div>':'<h4 class="section-label">館方確認展品</h4><p>'+entry.title+'</p><p class="source-note">照片尚待配對 · <a href="'+officialGuide.find(p=>p.n===entry.point).url+'" target="_blank" rel="noopener">館方導覽點 '+entry.point+' ↗</a></p>';
+   const refs=reading&&typeof externalHTML==="function"?externalHTML(en):"";
+   return '<section class="artist-chapter">'+head+overview+(info?'<p class="artist-intro">'+info[2]+'</p>':'')+(reading?careerHTML(en):'')+exhibit+refs+'</section>';
+  }).join("");
+ }else{$("#grid").classList.remove("artist-overview","artist-reading");$("#grid").innerHTML='<div class="grid">'+cards(reps)+'</div>';}
 }
+$("#grid").addEventListener("click",event=>{const b=event.target.closest("[data-open-artist]");if(!b)return;chooseArtist(b.dataset.openArtist);$("#grid").scrollIntoView({block:"start"});});
 $("#filters").addEventListener("submit", event => event.preventDefault());
 $("#filters").addEventListener("input", render);
 $("#comparisons").innerHTML = comparisons.map(([a,b,title,note]) => '<article class="comparison" id="compare-'+a+'-'+b+'"><h3>' + title + '</h3><div class="pair"><a href="#photo-' + a + '">' + picture(a) + '<span>'+work(a).artist+'｜'+work(a).title+'</span></a><a href="#photo-' + b + '">' + picture(b) + '<span>'+work(b).artist+'｜'+work(b).title+'</span></a></div><p>' + note + '</p></article>').join("");
