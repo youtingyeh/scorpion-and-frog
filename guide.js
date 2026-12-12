@@ -319,3 +319,5 @@ route();
 
 
 document.addEventListener("click",event=>{const a=event.target.closest("[data-scroll-id]");if(!a)return;const id=a.dataset.scrollId;if(id.startsWith("art-"))return;event.preventDefault();document.getElementById(id)?.scrollIntoView({block:"start"});});
+
+const portraitSources=document.querySelector("#portraitSources");if(portraitSources){portraitSources.innerHTML=Object.entries(artistPortraits).map(([name,p])=>'<p><a href="'+p.source+'" target="_blank" rel="noopener">'+name+'｜'+p.type+'</a>'+ (p.credit?' · '+p.credit:'')+(p.license?' · '+p.license:' · 授權見原始圖檔頁')+' · 縮圖裁切顯示</p>').join("");}
