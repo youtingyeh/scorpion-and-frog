@@ -1092,3 +1092,6 @@ careerReferences.push(...[
     "note": "以早期大型肖像作品為中心的個展；藝術家生平資料記錄其對電影特寫的興趣。與本展年輕男孩們對讀，觀察臉部尺度、剪裁與顏料如何改變觀看距離。此條目是展覽研究，不是一件同名畫作。"
   }
 ]);
+
+// Correct dated museum records and distinguish research groups from single works.
+for(const x of careerReferences){if(x.artist==="Thomas Ruff"&&x.title==="肖像（A. Siekmann）")x.year="1987";if(x.artist==="Sanyu"&&x.title.includes("系列"))x.kind="系列研究";if(x.title.includes("（展覽）")||x.title.includes("（回顧展裝置）"))x.kind="展覽研究";if(x.title.includes("（系列）")||x.title.includes("系列"))x.kind=x.kind||"系列研究";}
