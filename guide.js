@@ -157,8 +157,6 @@ $("#theme").innerHTML = '<option value="">所有主題</option>' + themes.map(th
 const unmatchedArtists={"Master of the Magdalene Legend":["抹大拉的馬利亞傳匿名畫家","奧地利的瑪格麗特畫像（約1495）",1],"Auguste Rodin":["奧古斯特・羅丹","伊麗絲，眾神的信使（無頭習作，大型版）",17],"Lucian Freud":["盧西安・佛洛伊德","法蘭西斯・培根（兩件素描）",16],"Thomas Schütte":["湯瑪斯・舒特","青銅女子第7號（2001）",6]};
 const noPhotoItems=Object.entries(unmatchedArtists).map(([en,[artist,title,point]])=>({artist,en,title,point}));
 const featuredArtists=[...new Map([...works.filter(x=>x.artist),...noPhotoItems].map(x=>[x.artist,x])).values()].sort((a,b)=>birth(a)-birth(b)||a.en.localeCompare(b.en));
-$("#artists").innerHTML = '<div class="artist-index"><button type="button" data-artist="">全部藝術家</button>'+featuredArtists.map(item=>'<button type="button" data-artist="'+item.artist+'">'+item.artist+' <small>'+(artistInfo[item.en]?.[0]||"")+'</small></button>').join("")+'<button type="button" data-artist="__unknown">作者待辨識</button></div>';
-$("#artists").addEventListener("click",event=>{const b=event.target.closest("button[data-artist]");if(!b)return;chooseArtist(b.dataset.artist==="__unknown"?"作者待辨識":b.dataset.artist);});
 function artistHash(entry){return "#artist-"+encodeURIComponent(entry.en||"unknown");}
 function artistEntry(name){return featuredArtists.find(x=>x.artist===name)||{artist:"作者待辨識",en:""};}
 let selectedArtistName="";
@@ -196,10 +194,20 @@ function render(){
  $("#grid").classList.toggle("artist-overview",mode==="artist"&&!reading);
  if(mode!=="artist"){$("#grid").innerHTML='<div class="grid">'+cards(reps)+'</div>';return;}
  if(!reading){
- $("#grid").innerHTML='<div class="artist-catalog">'+chapters.map(([name,items])=>{
- const entry=items[0]||noPhotoItems.find(i=>i.artist===name),info=artistInfo[entry.en],thumb=items[0];
- return '<a class="artist-index-card" href="'+artistHash(entry)+'">'+(thumb?'<div class="artist-cover">'+picture(thumb.id)+'</div>':'<div class="artist-cover no-photo">館方確認展品<br>照片待配對</div>')+'<div><h3>'+name+'</h3><p lang="en">'+entry.en+'</p><p class="period-years">'+(info?info[0]+(["Artist of the Bruges School","Master of the Magdalene Legend"].includes(entry.en)?" 年左右活躍":" 年生")+' · '+info[1]:"身分待核")+'</p><small>'+(items.length?items.length+' 組作品照片':'館方展品・待配對')+'</small></div></a>';
- }).join("")+'</div>';return;
+ const ranges=[
+  ["15–17世紀｜文藝復興與巴洛克",x=>x<1800],
+  ["19世紀｜現代藝術的形成",x=>x>=1800&&x<1900],
+  ["1900–1929年出生｜現代藝術與戰後藝術",x=>x>=1900&&x<1930],
+  ["1930–1949年出生｜戰後世代",x=>x>=1930&&x<1950],
+  ["1950年以後出生｜當代藝術",x=>x>=1950&&Number.isFinite(x)],
+  ["作者待辨識",x=>!Number.isFinite(x)]
+ ];
+ const portrait=entry=>{const p=artistPortraits[entry.en];if(!p)return "";const url="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(p.file.replace(/ /g,"_"))+"?width=120";return '<img class="artist-portrait" width="32" height="32" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+url+'" alt="" title="'+entry.en+' · '+p.type+(p.credit?' · '+p.credit:'')+'" onerror="this.remove()">';};
+ const card=([name,items])=>{const entry=items[0]||noPhotoItems.find(i=>i.artist===name),info=artistInfo[entry.en];return '<a class="artist-index-card" href="'+artistHash(entry)+'" title="'+[name,entry.en,info?info[0]:"",info?info[1]:""].filter(Boolean).join(" · ")+'">'+portrait(entry)+'<span class="artist-index-name">'+name+(entry.en?' <span lang="en">'+entry.en+'</span>':'')+'</span></a>';};
+ const bucket=range=>chapters.filter(([name,items])=>range[1](birth(items[0]||noPhotoItems.find(i=>i.artist===name))));
+ $("#grid").innerHTML=ranges.map(range=>{const matches=bucket(range);return matches.length?'<section class="artist-index-group"><h3>'+range[0]+' · '+matches.length+' 位</h3><div class="artist-catalog">'+matches.map(card).join("")+'</div></section>':"";}).join("");
+ $("#results").textContent=chapters.filter(([n])=>n!=="作者待辨識").length+" 位藝術家 · "+reps.length+" 組作品照片 · "+list.length+"／"+works.length+" 張";
+ return;
  }
  const [name,items]=chapters[0],entry=items[0]||noPhotoItems.find(i=>i.artist===name),en=entry.en,info=artistInfo[en];
  const epoch=info?(en==="Jacob Cornelisz van Oostsanen"?"約":"")+info[0]+(["Artist of the Bruges School","Master of the Magdalene Legend"].includes(en)?" 年左右活躍 · ":" 年生 · ")+info[1]:"作者與年代待館方標籤確認";
