@@ -12,22 +12,57 @@ function prototypeFigure(){
 function popeComparisonHTML(){
  return '<section class="prototype-study"><h5>藝術史原型與本展並置</h5><div class="pope-triptych">'+[41,40].map((id,i)=>'<figure><a href="#photo-'+id+'">'+picture(id)+'</a><figcaption><strong>'+(i===0?'本展策展並置':'本展作品・培根改寫')+'</strong><span>'+work(id).artist+'</span><span>《'+work(id).title+'》 · '+work(id).year+'</span></figcaption></figure>').join("")+prototypeFigure()+'</div><p>委拉斯奎茲的原畫是教宗系列的創作原型；丁托列托是館方另選的比較對象。兩種關係不可混為一談。</p><a href="#essay-1">閱讀三幅作品的完整比較 →</a></section>';
 }
+
+const comparisonCategories=["宗教、身分與觀看","色彩、線條與形體","影像與媒材","身體、材料與空間"];
+let compareCategory="";
+function comparisonFigure(key,showNote=true){
+ if(typeof key==="number"){
+ const x=work(key),d=workStudies[key];
+ return '<figure class="compare-work"><a href="#photo-'+key+'">'+picture(key)+'</a><figcaption><span class="work-status">本展作品</span><strong>'+x.title+'</strong><span>'+x.artist+(x.year?' · '+x.year:'')+'</span>'+(showNote&&d?'<p>'+d[1]+'</p>':'')+'<a href="#art-'+root(x).id+'">作品細讀 →</a></figcaption></figure>';
+ }
+ const x=key==="velazquez"?baconPrototype:additionalReferences.find(y=>y.role&&y.creator&&(key==="leonardo"?y.id===25:y.id===34));
+ if(!x)return "";
+ return '<figure class="compare-work compare-reference"><a href="'+x.url+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'+x.img+'" alt="'+x.title+'"></a><figcaption><span class="work-status reference-status">'+(x.role||"展外原作")+'</span><strong>'+x.title+'</strong><span>'+x.creator+' · '+x.year+'</span><a href="'+x.url+'" target="_blank" rel="noopener">原作館藏 ↗</a>'+(x.imageSource?' · <a href="'+x.imageSource+'" target="_blank" rel="noopener">圖像來源 ↗</a>':'')+'</figcaption></figure>';
+}
+function comparisonSources(a){
+ const sources=[...(a.sources||[]),...officialGuide.filter(p=>p.ids.some(id=>a.ids.includes(id))).map(p=>["本展官方導覽第 "+String(p.n).padStart(2,"0")+" 點｜"+p.t,p.url])];
+ for(const key of new Set((a.visuals||[]).flat().filter(x=>typeof x==="string"))){
+ const ref=key==="velazquez"?baconPrototype:additionalReferences.find(y=>y.role&&(key==="leonardo"?y.id===25:y.id===34));
+ if(ref)sources.push([ref.creator+"｜"+ref.title,ref.url]);
+ }
+ return [...new Map(sources.map(x=>[x[1],x])).values()];
+}
 function showComparisonEssay(number){
- const i=number-1, a=deepComparisons[i],panel=document.querySelector("#deepComparisons"),index=document.querySelector("#essayIndex");
+ const i=number-1,a=deepComparisons[i],panel=document.querySelector("#deepComparisons"),index=document.querySelector("#essayIndex");
  if(!panel||!index)return;
- index.hidden=!!a;document.querySelector("#compareLanding").hidden=!!a;document.querySelector("#compareSupplement").hidden=!!a;panel.hidden=!a;
- if(!a){panel.innerHTML="";return;}
- const visual=i===0?'<div class="pope-triptych">'+prototypeFigure()+[40,41].map((id,k)=>'<figure><a href="#photo-'+id+'">'+picture(id)+'</a><figcaption><strong>'+(k===0?'本展作品・培根改寫':'本展策展並置')+'</strong><span>'+work(id).artist+'</span><span>《'+work(id).title+'》 · '+work(id).year+'</span></figcaption></figure>').join("")+'</div>':'<div class="deep-visual">'+a.ids.map(id=>'<figure><a href="#photo-'+id+'">'+picture(id)+'</a><figcaption>'+work(id).artist+'｜'+work(id).title+'</figcaption></figure>').join("")+'</div>';
- const toc=a.sections.map(([title],j)=>'<a href="#essay-'+number+'" data-scroll-id="essay-part-'+j+'">'+String(j+1).padStart(2,"0")+' '+title.replace(/^[一二三四五六七八九十]+、/,"")+'</a>').join("");
- const sources=a.sources?'<div class="article-sources"><h4>研究來源</h4>'+a.sources.map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+n+' ↗</a>').join("")+'</div>':"";
- panel.innerHTML='<article class="deep-comparison" id="essay-'+number+'"><a class="back-index" href="#compare">← 返回比較專題索引</a><div class="compare-article-header"><span class="period-years">比較專題 '+String(number).padStart(2,"0")+'</span><h3>'+a.title+'</h3><p class="source-note">'+a.ids.map(id=>work(id).artist).filter((x,j,arr)=>arr.indexOf(x)===j).join("、")+(i===0?'、委拉斯奎茲':'')+'</p></div><div class="essay-reading-layout"><aside class="reading-aside"><p>本文目錄</p>'+toc+'</aside><div class="essay-body">'+visual+(i===1?colorLabHTML():"")+'<div class="deep-text">'+a.sections.map(([title,body],j)=>'<section id="essay-part-'+j+'"><h4>'+title+'</h4><p>'+body+'</p></section>').join("")+'</div>'+sources+'<div class="reader-nav">'+(i>0?'<a href="#essay-'+i+'">← 上一專題</a>':'<span></span>')+'<a href="#compare">返回比較索引</a>'+(i+1<deepComparisons.length?'<a href="#essay-'+(i+2)+'">下一專題 →</a>':'<span></span>')+'</div></div></div></article>';
+ index.hidden=!!a;document.querySelector("#compareLanding").hidden=!!a;document.querySelector("#compareSupplement").hidden=true;panel.hidden=!a;
+ if(!a){panel.innerHTML="";renderComparisonIndex();return;}
+ const toc=a.sections.map(([title],j)=>'<a href="#essay-'+number+'" data-scroll-id="essay-part-'+j+'">'+title.replace(/^[一二三四五六七八九十]+、/,"")+'</a>').join("");
+ const src=comparisonSources(a);
+ const sources=src.length?'<div class="article-sources"><h4>研究來源</h4>'+src.map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+n+' ↗</a>').join("")+'</div>':"";
+ const seen=new Set();
+ const sections=a.sections.map(([title,body],j)=>{
+ const keys=(a.visuals?.[j]||(!a.visuals&&j===0?a.ids:[])).filter(key=>{if(seen.has(key))return false;seen.add(key);return true;});
+ const isConclusion=j===a.sections.length-1, visual=keys.length?'<div class="compare-section-visual" data-count="'+keys.length+'">'+keys.map(key=>comparisonFigure(key,false)).join("")+'</div>':"";
+ return '<section class="comparison-section'+(isConclusion?' comparison-conclusion':'')+'" id="essay-part-'+j+'"><h4>'+title.replace(/^[一二三四五六七八九十]+、/,"")+'</h4><div class="comparison-section-layout'+(visual?' has-visual':'')+'">'+visual+'<div class="comparison-section-text"><p>'+body+'</p></div></div>'+(i===1&&j===0?colorLabHTML():"")+'</section>';
+ }).join("");
+ const names=[...new Set(a.ids.map(id=>work(id).artist))];
+ const crosslinks=names.map(name=>{const item=featuredArtists.find(x=>x.artist===name);return item?'<a href="'+artistHash(item)+'">'+name+'</a>':name;}).join(" · ");
+ panel.innerHTML='<article class="deep-comparison" id="essay-'+number+'"><a class="back-index" href="#compare">← 返回比較專題索引</a><div class="compare-article-header"><span class="period-years">'+a.category+' · '+a.ids.length+' 件本展作品</span><h3>'+a.title+'</h3><p class="comparison-deck">'+a.deck+'</p><p class="source-note">'+crosslinks+'</p></div><div class="essay-reading-layout"><aside class="reading-aside"><p>本文目錄</p>'+toc+'</aside><div class="comparison-reader-body">'+sections+sources+'<div class="reader-nav">'+(i>0?'<a href="#essay-'+i+'">← 上一專題</a>':'<span></span>')+'<a href="#compare">返回比較索引</a>'+(i+1<deepComparisons.length?'<a href="#essay-'+(i+2)+'">下一專題 →</a>':'<span></span>')+'</div></div></div></article>';
+}
+function renderComparisonIndex(){
+ const index=document.querySelector("#essayIndex"),filters=document.querySelector("#compareFilters"),summary=document.querySelector("#compareSummary");if(!index||!filters||!summary)return;
+ const list=deepComparisons.map((a,i)=>({a,i})).filter(({a})=>!compareCategory||a.category===compareCategory);
+ summary.textContent=list.length+" / "+deepComparisons.length+" 篇研究專題";
+ filters.innerHTML=["",...comparisonCategories].map(cat=>'<button type="button" data-compare-category="'+cat+'" aria-pressed="'+String(compareCategory===cat)+'">'+(cat||"全部主題")+' <small>'+deepComparisons.filter(a=>!cat||a.category===cat).length+'</small></button>').join("");
+ index.innerHTML=comparisonCategories.filter(cat=>list.some(({a})=>a.category===cat)).map(cat=>'<section class="compare-index-group"><h3>'+cat+'</h3><div class="compare-card-grid">'+list.filter(({a})=>a.category===cat).map(({a,i})=>'<a class="essay-card" href="#essay-'+(i+1)+'"><div class="essay-cover">'+(i===0?'<img loading="lazy" src="'+baconPrototype.img+'" alt="委拉斯奎茲原畫">':'')+a.ids.slice(0,3).map(id=>picture(id)).join("")+'</div><div class="essay-card-content"><span class="period-years">'+a.ids.length+' 件本展作品 · '+a.sections.length+' 個小節</span><h4>'+a.title+'</h4><p>'+a.deck+'</p><span class="essay-read">閱讀專題 →</span></div></a>').join("")+'</div></section>').join("");
 }
 function initReferenceStudies(){
- const index=document.querySelector("#essayIndex");if(!index)return;
- index.innerHTML=deepComparisons.map((a,i)=>'<a class="essay-card" href="#essay-'+(i+1)+'"><div class="essay-cover">'+(i===0?'<img loading="lazy" src="'+baconPrototype.img+'" alt="委拉斯奎茲原畫">':'')+a.ids.map(id=>picture(id)).join("")+'</div><div class="essay-card-content"><span class="period-years">專題 '+String(i+1).padStart(2,"0")+'</span><h3>'+a.title+'</h3><p>'+a.ids.map(id=>work(id).artist).filter((x,j,arr)=>arr.indexOf(x)===j).join("、")+'</p><span class="essay-read">閱讀完整研究 →</span></div></a>').join("");
+ renderComparisonIndex();
+ document.querySelector("#compareFilters")?.addEventListener("click",e=>{const b=e.target.closest("[data-compare-category]");if(!b)return;compareCategory=b.dataset.compareCategory;renderComparisonIndex();});
 }
 
-document.addEventListener("error",e=>{const el=e.target;if(el instanceof HTMLImageElement && el.closest(".reference-pair,.prototype-figure")){const a=el.closest("a");if(a&&a.href.startsWith("https://")){a.className="museum-reference";a.textContent="查看館藏原圖 ↗";}}},true);
+document.addEventListener("error",e=>{const el=e.target;if(el instanceof HTMLImageElement && el.closest(".reference-pair,.prototype-figure,.compare-reference")){const a=el.closest("a");if(a&&a.href.startsWith("https://")){a.className="museum-reference";a.textContent="查看館藏原圖 ↗";}}},true);
 
 function additionalPrototypeHTML(id){
  const x=additionalReferences.find(a=>a.id===id&&a.role);if(!x)return "";
