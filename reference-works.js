@@ -279,3 +279,102 @@ deepComparisons[0].sections=[
 ["五、比較結論","委拉斯奎茲與培根的關係是原型與反覆改寫；丁托列托與培根的關係是展場中的跨時代並置。前者回答培根從何處取得形式，後者回答相近肖像格式如何因藝術史語境改變而產生不同意義。"]
 ];
 deepComparisons[0].sources=[["培根作品全集：Study for a Pope VI","https://www.francis-bacon.com/artworks/paintings/study-pope-vi"],["梵蒂岡博物館：同系列第二號及其原型","https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/collezione-d_arte-contemporanea/sala-30--gran-bretagna/francis-bacon--study-for-velazquez-pope-ii.html"],["委拉斯奎茲原作館藏","https://www.doriapamphilj.it/en/portfolio/velazquez/"],["圖像來源・Public Domain Mark",baconPrototype.imageSource],["本展官方導覽第12點","https://tgm-go.com.tw/zh-tw/tours/v22upa16vx8tejbdnk1bmdk8/point/jsmhrgppxfinzqgh23rord6l"]];
+
+const additionalReferences=[
+  {
+    "artist": "Adriaen Coorte",
+    "id": 49,
+    "title": "蘆筍與紅醋栗靜物",
+    "en": "Still Life with Asparagus and Red Currants",
+    "year": "1696",
+    "museum": "National Gallery of Art",
+    "url": "https://www.nga.gov/artworks/125313-still-life-asparagus-and-red-currants",
+    "img": "https://api.nga.gov/iiif/5493a8b8-20b6-480e-920d-48126b5f9881/full/!800,800/0/default.jpg",
+    "imageSource": "https://www.nga.gov/artworks/125313-still-life-asparagus-and-red-currants",
+    "note": "直線石台與蘆筍的長形體、醋栗圓形彼此制約；技術研究指出蘆筍構圖曾調整，薄層罩染形成細緻色差。對比本展草莓瓷碗的圓形容器和密集果實，理解畫家如何用相近的暗底及少數物件安排不同的節奏。"
+  },
+  {
+    "artist": "Hiroshi Sugimoto",
+    "id": 25,
+    "title": "最後的晚餐",
+    "en": "The Last Supper",
+    "creator": "李奧納多・達文西",
+    "year": "1494–1498",
+    "museum": "Museo del Cenacolo Vinciano",
+    "url": "https://cenacolovinciano.org/en/museum/the-works/the-last-supper-leonardo-da-vinci-1452-1519/",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo_da_Vinci_(1452-1519)_-_The_Last_Supper_(1495-1498).jpg?width=800",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_(1452-1519)_-_The_Last_Supper_(1495-1498).jpg",
+    "role": "圖像原型・經蠟像再製",
+    "note": "原畫以透視線將視覺中心導向基督，門徒以姿態組織敘事；杉本拍攝的是依原畫重製的真人尺度蠟像。壁畫、三維模型、攝影的轉譯使真實性本身成為主題。"
+  },
+  {
+    "artist": "Thomas Struth",
+    "id": 34,
+    "title": "穿毛皮衣的自畫像",
+    "en": "Self-Portrait with Fur-Trimmed Robe",
+    "creator": "阿爾布雷希特・杜勒",
+    "year": "1500",
+    "museum": "Alte Pinakothek München",
+    "url": "https://www.sammlung.pinakothek.de/en/artwork/Qlx2QpQ4Xq/albrecht-duerer/selbstbildnis-im-pelzrock",
+    "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Albrecht_D%C3%BCrer_-_1500_self-portrait_(High_resolution_and_detail).jpg?width=800",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_1500_self-portrait_(High_resolution_and_detail).jpg",
+    "role": "攝影畫面中的原作",
+    "note": "杜勒以正面凝視及近似基督聖像的形式凸顯藝術家身分；施特魯斯的背影面對原作，觀者則站在背影後方。兩幅作品因此構成三層觀看關係，而不是單純的同名自畫像。"
+  },
+  {
+    "artist": "Pablo Picasso",
+    "id": 35,
+    "title": "格特魯德・史坦肖像",
+    "en": "Gertrude Stein",
+    "year": "1905–1906",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/488221",
+    "img": "",
+    "note": "臉部的概括造型與身體的立體重量並存，提供1907年形式轉向之前的參照。和1938年本展女子半身像比較，可區分早期探索與後來的變形語言。"
+  },
+  {
+    "artist": "David Hockney",
+    "id": 43,
+    "title": "巴查迪與伊舍伍德",
+    "en": "Don Bachardy; Christopher Isherwood",
+    "year": "1976",
+    "museum": "National Portrait Gallery",
+    "url": "https://www.npg.org.uk/collections/search/portrait/mw07059/Don-Bachardy-Christopher-Isherwood",
+    "img": "",
+    "note": "同一對人物在1976年另有肖像作品，可和1968年本展大型雙人畫對讀，辨認線條、衣著及室內空間的差別。"
+  },
+  {
+    "artist": "Francis Picabia",
+    "id": 36,
+    "title": "Aello",
+    "en": "Aello",
+    "year": "1930",
+    "museum": "私人收藏；MoMA 2016年展覽",
+    "url": "https://www.moma.org/calendar/exhibitions/1670",
+    "img": "",
+    "note": "透明疊像階段中多重輪廓共存，與本展西班牙女子的具象語彙對讀，可看出畢卡比亞如何反覆轉換表現方式。"
+  },
+  {
+    "artist": "Barnett Newman",
+    "id": 3,
+    "title": "合一之四",
+    "en": "Onement IV",
+    "year": "1949",
+    "museum": "Allen Memorial Art Museum",
+    "url": "https://allenartcollection.oberlin.edu/objects/8352/onement-iv",
+    "img": "",
+    "note": "黑底白色直帶與其他色帶作品不同，提供檢驗線條位置、明度及色面整體性的例子。"
+  },
+  {
+    "artist": "Anselm Kiefer",
+    "id": 58,
+    "title": "名歌手（同題館藏）",
+    "en": "Die Meistersinger (The Mastersingers)",
+    "year": "1982",
+    "museum": "SFMOMA",
+    "url": "https://www.sfmoma.org/artwork/FC.596/",
+    "img": "",
+    "note": "館藏記錄稻草、樹脂等材料及歌劇指涉。本展同題作品與這件館藏的關係未確認，僅作同題研究參照，不直接套用年份或材質。"
+  }
+];
+externalWorks.push(...additionalReferences);
