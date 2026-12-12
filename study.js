@@ -1263,3 +1263,6 @@ careerStudies["Master of the Magdalene Legend"].source="https://tgm-go.com.tw/zh
 careerStudies["Gustav Klimt"].periods[1][3]=[38];
 careerStudies["Gustav Klimt"].periods[1][2]="1897年成立維也納分離派，逐步探索平面花紋、象徵與金色表面。本展1897–1898年《扶手椅上的女士》屬分離派形成初期，採正方形畫幅；不可直接視為成熟金色時期。";
 careerStudies["Gustav Klimt"].periods[2][2]="晚期更重視色彩、圖案與人物輪廓的並置，與本展1897–1898年早期分離派肖像形成歷史對照。";
+
+careerStudies["David Hockney"].periods[0][0]="1960–1967";
+careerStudies["David Hockney"].periods[0][1]="英國具象與加州水景";
