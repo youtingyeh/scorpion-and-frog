@@ -60,7 +60,7 @@ const corrections={
   33:{title:"扮作女先知的貴婦肖像",artist:"布魯日畫派藝術家",en:"Artist of the Bruges School",year:"約1520–1530"},
   34:{title:"老繪畫陳列館，自畫像，慕尼黑",year:"2000"},
   36:{title:"西班牙女子"},
-  38:{title:"扶手椅上的女士"},
+  38:{title:"扶手椅上的女士",year:"1897–1898"},
   39:{title:"哭泣的女人之一"},
   44:{title:"編織的孩子",artist:"路易絲・布爾喬亞",en:"Louise Bourgeois",year:"2002"},
   45:{title:"盛開",artist:"托瑪斯・德曼",en:"Thomas Demand"},
