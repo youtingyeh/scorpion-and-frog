@@ -1,4 +1,4 @@
-/* Verified portrait identities; never use exhibition works as a fallback. File pages retain attribution and license. */
+/* Artist portraits only. Original source pages contain provenance and licenses. */
 const artistPortraits = {
   "Jacob Cornelisz van Oostsanen": {
     "file": "Jacob Cornelisz. van Oostsanen - Self-Portrait - WGA05266.jpg",
@@ -65,8 +65,8 @@ const artistPortraits = {
   },
   "Mark Rothko": {
     "file": "Mark Rothko.jpg",
-    "type": "肖像",
-    "credit": "",
+    "type": "肖像素描",
+    "credit": "Pocheco",
     "license": "CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mark_Rothko.jpg"
   },
@@ -87,7 +87,7 @@ const artistPortraits = {
   "Lucian Freud": {
     "file": "LucienFreud.jpg",
     "type": "照片",
-    "credit": "",
+    "credit": "procsilas",
     "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:LucienFreud.jpg"
   },
@@ -108,15 +108,15 @@ const artistPortraits = {
   "David Hockney": {
     "file": "David Hockney 2017 at Flash Expo (cropped).jpg",
     "type": "照片",
-    "credit": "",
-    "license": "",
+    "credit": "Connaissance des Arts",
+    "license": "CC BY 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:David_Hockney_2017_at_Flash_Expo_(cropped).jpg"
   },
   "Georg Baselitz": {
     "file": "Georg Baselitz by Lothar Wolleh.jpg",
     "type": "照片",
     "credit": "Lothar Wolleh",
-    "license": "",
+    "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Georg_Baselitz_by_Lothar_Wolleh.jpg"
   },
   "Marlene Dumas": {
@@ -130,14 +130,14 @@ const artistPortraits = {
     "file": "Struth-thomas-mus-ludwig-koeln-080316.jpg",
     "type": "照片",
     "credit": "Hpschaefer",
-    "license": "",
+    "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Struth-thomas-mus-ludwig-koeln-080316.jpg"
   },
   "Jeff Koons": {
     "file": "Jeff Koons David Shankbone 2010 NYC.jpg",
     "type": "照片",
     "credit": "David Shankbone",
-    "license": "",
+    "license": "CC BY 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Jeff_Koons_David_Shankbone_2010_NYC.jpg"
   },
   "Thomas Ruff": {
@@ -150,7 +150,7 @@ const artistPortraits = {
   "Hiroshi Sugimoto": {
     "file": "Hiroshi sugimoto.jpg",
     "type": "照片",
-    "credit": "",
+    "credit": "Mai Le",
     "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Hiroshi_sugimoto.jpg"
   },
@@ -160,5 +160,19 @@ const artistPortraits = {
     "credit": "Mogens Engelund",
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Danh_Vo.jpg"
+  },
+  "Louise Bourgeois": {
+    "file": "Louise Bourgeois, c. 2000.jpg",
+    "type": "照片",
+    "credit": "Tetsuo Harada",
+    "license": "授權見原始圖檔頁",
+    "source": "https://commons.wikimedia.org/wiki/File:Louise_Bourgeois%2C_c._2000.jpg"
+  },
+  "Thomas Schütte": {
+    "file": "Thomas Schütte in 2017 (cropped).jpg",
+    "type": "照片",
+    "credit": "",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thomas_Sch%C3%BCtte_in_2017_(cropped).jpg"
   }
 };
