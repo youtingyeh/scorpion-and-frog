@@ -784,3 +784,258 @@ careerReferences.push(...[
     "note": "海天分界置於畫面中部，節制具體地理線索，讓不同時間與地點的觀看可以互相比較。此為系列參照，非單件作品。"
   }
 ]);
+
+// Additional verified museum records; link only where image permission is not established.
+careerReferences.push(...[
+  {
+    "artist": "Piet Mondrian",
+    "stage": 0,
+    "title": "赫因河畔布魯克賽德風車（局部景觀，風車葉朝西）",
+    "year": "約1902–1903年或更早",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/79256",
+    "img": "",
+    "note": "風車和低地景觀仍屬具象題材；比較1911年灰色的樹，觀察自然景觀的方向與結構如何逐漸成為獨立構圖語言。"
+  },
+  {
+    "artist": "Francis Bacon",
+    "stage": 0,
+    "title": "受難像基部人物三習作",
+    "year": "1944",
+    "museum": "Francis Bacon 作品全集",
+    "url": "https://www.francis-bacon.com/artworks/paintings/three-studies-figures-base-crucifixion",
+    "img": "",
+    "note": "三幅橙色背景的變形形體已顯示培根以分隔畫面、孤立形體與扭曲輪廓處理人體。1945年首次展出；與本展後期三聯畫比較，不把早期神話性形體當成特定人物肖像。"
+  },
+  {
+    "artist": "Gerhard Richter",
+    "stage": 2,
+    "title": "無題（4/1/91）",
+    "year": "1991",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/267361",
+    "img": "",
+    "note": "館方研究指出他在1980年代開始把抽象顏料擠壓於已畫有照相式圖像的畫面，令再現與抽象成為可交換的繪畫語言。這件作品可與本展蠟燭或家庭肖像對照，認識具象與抽象並行。"
+  },
+  {
+    "artist": "David Hockney",
+    "stage": 2,
+    "title": "梨花公路，1986年4月11–18日，第2號",
+    "year": "1986",
+    "museum": "Getty Museum",
+    "url": "https://www.getty.edu/art/exhibitions/hockney_birthday/index.html",
+    "img": "",
+    "note": "由近800張照片拼接成景觀，不依賴單一相機視點。各部分拍攝距離和視角不同，使觀看像逐步移動的過程；對照本展泳池肖像中相對固定的視角與人物間距。"
+  },
+  {
+    "artist": "Gustav Klimt",
+    "stage": 0,
+    "title": "音樂寓意畫草圖（風琴演奏者）",
+    "year": "1884",
+    "museum": "Belvedere",
+    "url": "https://www.belvedere.at/en/stories/who-was-gustav-klimt",
+    "img": "",
+    "note": "早期寓意人物及公共裝飾委託反映學院訓練；與1897–98年本展肖像比較，能檢視人物造型如何逐步與平面裝飾結合。"
+  },
+  {
+    "artist": "Thomas Ruff",
+    "stage": 0,
+    "title": "肖像（A. Siekmann）",
+    "year": "1980年代末",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/282757",
+    "img": "",
+    "note": "以杜塞道夫同學為拍攝對象，把貝歇的類型學與極簡藝術的系列秩序結合。對照本展裸體系列，從規格化直接拍攝發展至網路影像的放大及數位模糊。"
+  },
+  {
+    "artist": "Adriaen Coorte",
+    "stage": 0,
+    "title": "懸掛葡萄、兩顆歐楂與蝴蝶的靜物",
+    "year": "1687",
+    "museum": "National Gallery of Art",
+    "url": "https://www.nga.gov/artworks/222287-still-life-hanging-bunch-grapes-two-medlars-and-butterfly",
+    "img": "",
+    "note": "懸掛的葡萄與蝴蝶使物件在暗色背景中浮現；與1690年代石台上的蘆筍或本展瓷碗草莓比較，辨認不同承托方式與視覺重心。"
+  },
+  {
+    "artist": "Francis Picabia",
+    "stage": 1,
+    "title": "我在記憶中再次看見親愛的烏德妮",
+    "year": "1914",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/78348",
+    "img": "",
+    "note": "題名借用維吉爾文學典故並替換為自創名稱；抽象形式不必逐一對應物件。與本展西班牙女子比較，具象並非其創作的唯一方向。"
+  },
+  {
+    "artist": "Sanyu",
+    "stage": 0,
+    "title": "巴黎人體素描研究（系列）",
+    "year": "1920年代",
+    "museum": "常玉作品全集生平研究",
+    "url": "https://www.sanyu.org/biography.php?lang=tw",
+    "img": "",
+    "note": "在大茅屋畫室的裸體寫生與咖啡館紙上速寫中發展輪廓語言。此為系列研究而非已核實年代的單幅畫作。觀察線條的粗細與連續性如何與後來油畫的平面構成相接。"
+  },
+  {
+    "artist": "Sanyu",
+    "stage": 1,
+    "title": "白色屈膝裸女",
+    "year": "1930",
+    "museum": "Christie’s 作品及展覽紀錄",
+    "url": "https://www.christies.com/en/lot/lot-6497816",
+    "img": "",
+    "note": "作品有1930年題款，曾收錄於2001年國立歷史博物館展覽圖錄。可從屈膝姿勢及輪廓研究人體形體如何被簡化，並與本展裸女背像比較。"
+  },
+  {
+    "artist": "Sanyu",
+    "stage": 2,
+    "title": "國立歷史博物館收藏作品（系列）",
+    "year": "1950年代末–1960年代初",
+    "museum": "常玉作品全集",
+    "url": "https://www.sanyu.org/themes.php?id=1&lang=en",
+    "img": "",
+    "note": "1964年寄往臺灣的49件作品為重要晚期研究群。對照早期羅歇收藏，可從花卉、動物與人物的色面、尺度及留白追蹤變化；不為未具紀年作品指定精確年份。"
+  },
+  {
+    "artist": "Georg Baselitz",
+    "stage": 0,
+    "title": "工人",
+    "year": "1967",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/830723",
+    "img": "",
+    "note": "倒置語言建立前的人物畫，提供觀察戰後具象人物及表面筆觸的基準；與1969年倒置肖像和本展倒置人物比較，不把倒置視為唯一風格。"
+  },
+  {
+    "artist": "Georg Baselitz",
+    "stage": 2,
+    "title": "窗中的鷹",
+    "year": "1980年代",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/495270",
+    "img": "",
+    "note": "藝術家持續以倒置作畫而非僅改變掛畫方向。館方將此種對表面及形式結構的研究置於德國新表現主義脈絡；可和本展倒置動物比較。"
+  },
+  {
+    "artist": "Anselm Kiefer",
+    "stage": 0,
+    "title": "佔領（Occupations）系列",
+    "year": "1969",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/exhibitions/listings/2017/anselm-kiefer",
+    "img": "",
+    "note": "以攝影表演反省戰後德國對歷史的迴避。館方研究指出其具有挑戰集體失憶的語境；與本展歌劇及稻草題材比較，區分攝影中的歷史姿態與後期繪畫中的材料、文化指涉。"
+  },
+  {
+    "artist": "Hiroshi Sugimoto",
+    "stage": 2,
+    "title": "安妮・博林",
+    "year": "1999",
+    "museum": "Guggenheim",
+    "url": "https://www.guggenheim.org/artwork/10924",
+    "img": "",
+    "note": "將蠟像從博物館場景中取出，以暗背景及近似古典肖像的照明拍攝。與本展最後的晚餐同樣涉及蠟像重製，但單人肖像和群像敘事採取不同構圖。"
+  },
+  {
+    "artist": "Thomas Struth",
+    "stage": 0,
+    "title": "紐約蘇荷區克羅斯比街",
+    "year": "1978",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/284775",
+    "img": "",
+    "note": "以街道透視、建築立面及日常空間建立攝影秩序；與本展博物館攝影比較，觀看場域如何由城市轉向藝術機構。"
+  },
+  {
+    "artist": "Thomas Struth",
+    "stage": 2,
+    "title": "紐約時代廣場",
+    "year": "2000",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/285440",
+    "img": "",
+    "note": "彩色城市景觀呈現公共空間的歷史變化，與1978年黑白街景形成跨年代對照。此作位於後期研究的起點，不應當成科技設備攝影系列。"
+  },
+  {
+    "artist": "Jeff Koons",
+    "stage": 0,
+    "title": "The New（新商品系列）",
+    "year": "1980–1981",
+    "museum": "The Met 展覽研究",
+    "url": "https://www.metmuseum.org/ja/press-releases/sculptures-by-renowned-american-artist-jeff-koons-on-view-at-metropolitan-museum-april-22-2008-exhibitions",
+    "img": "",
+    "note": "將吸塵器置於透明展示櫃，透過陳列方式改變日常商品的身分。與本展氣球狗比較，早期直接陳列商品與後期以工業材料重製形體是兩種不同策略。"
+  },
+  {
+    "artist": "Jeff Koons",
+    "stage": 2,
+    "title": "Easyfun-Ethereal 系列",
+    "year": "2000–2002",
+    "museum": "Guggenheim",
+    "url": "https://www.guggenheim.org/exhibition/jeff-koons-easyfun-ethereal",
+    "img": "",
+    "note": "把大眾文化圖像與抽象表現、超現實的形式資源組合成複雜繪畫；提醒讀者昆斯並非只製作鏡面雕塑。"
+  },
+  {
+    "artist": "Maurizio Cattelan",
+    "stage": 0,
+    "title": "無題",
+    "year": "1997",
+    "museum": "Guggenheim",
+    "url": "https://www.guggenheim.org/teaching-materials/maurizio-cattelan-all/the-aesthetics-of-failure",
+    "img": "",
+    "note": "以古根漢的早期作品研究為起點，考察藝術家的不安全感、失敗與制度反諷如何透過物件及展示呈現，而不是把作品理解成單純玩笑。"
+  },
+  {
+    "artist": "Danh Vo",
+    "stage": 0,
+    "title": "2.2.1861",
+    "year": "2009年至今（持續作品）",
+    "museum": "Guggenheim",
+    "url": "https://www.guggenheim.org/artwork/28837",
+    "img": "",
+    "note": "由父親反覆手抄法國傳教士臨終前的書信並寄予收藏者；作者身分、翻寫及物件流通共同構成作品。與本展宗教雕塑片段比較，歷史可透過文本或材料重新進入當代藝術。"
+  },
+  {
+    "artist": "Charles Ray",
+    "stage": 0,
+    "title": "木板作品一與二",
+    "year": "1973",
+    "museum": "MoMA",
+    "url": "https://www.moma.org/collection/works/46150",
+    "img": "",
+    "note": "將自身身體與木板形成支撐和受力關係，透過攝影記錄短暫雕塑狀態。與後期本展金屬具象作品比較，區分身體作為材料及身體作為再現題材。"
+  },
+  {
+    "artist": "Auguste Rodin",
+    "stage": 0,
+    "title": "青銅時代",
+    "year": "1877年首次展出",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/art/collection/search/189265",
+    "img": "",
+    "note": "完整人體的自然姿勢與體積處理提供羅丹早期的造型基準；再與本展伊麗絲及行走的人比較，理解其後如何把片段轉成自主雕塑。"
+  },
+  {
+    "artist": "Lucian Freud",
+    "stage": 1,
+    "title": "裸男背面",
+    "year": "1991–1992",
+    "museum": "The Met",
+    "url": "https://www.metmuseum.org/zh/art/collection/search/486316",
+    "img": "",
+    "note": "厚重油彩、背部肉身及非典型姿勢使皮膚成為觀看重點；與本展培根素描比較，可以理解從線條觀察到長時間寫生的物質性。"
+  },
+  {
+    "artist": "Master of the Magdalene Legend",
+    "stage": 0,
+    "title": "瑪麗亞・瑪德蓮（奧地利的瑪格麗特形象）",
+    "year": "約1510–1520",
+    "museum": "Alte Pinakothek；The Met 研究文章",
+    "url": "https://www.metmuseum.org/essays/intentional-alterations-of-early-netherlandish-painting",
+    "img": "",
+    "note": "王室人物以聖徒形象被描繪，提供宗教圖像與宮廷肖像互相重疊的例子。與本展作品是否為同一物件未核實，僅作同歸名研究參照。"
+  }
+]);
+for(const [artist,stage,title] of [["Piet Mondrian",3,"百老匯爵士樂"],["Egon Schiele",2,"穿襯衣的坐姿女子"],["Egon Schiele",2,"穿束腹與靴子的坐姿女子"],["Barnett Newman",0,"合一之一"],["Francis Picabia",2,"Aello"],["Anselm Kiefer",1,"名歌手（同題館藏）"]]){const x=externalWorks.find(y=>y.artist===artist&&y.title===title);if(x&&!careerReferences.some(y=>y.artist===artist&&y.stage===stage&&y.title===title))careerReferences.push({...x,stage});}
