@@ -14,6 +14,13 @@ const comparisons = [
   [23,26,"自畫像的色彩差異","比較白與綠的自畫像，留意髮尖、眼睛和背景交界。當臉孔從白色變成綠色，表情的感受是否改變？"],
   [27,47,"雕塑與觀眾","蜘蛛的長腳在地板投下一片影子，氣球狗的鏡面讓展場出現在雕塑身上。想像繞行兩件作品，你的身影會先出現在哪個位置？"]
 ];
+comparisons.push(
+ [7,3,"崇高：從宗教敘事到抽象色面","受難畫的垂直十字架將人物與敘事集中於基督；紐曼則抽去敘事，只保留色面與直立色帶。兩者都以垂直構造形成觀看尺度，前者以可辨識的宗教事件引發情感，後者讓觀眾直接面對色彩與比例。"],
+ [4,5,"羅斯科：1951至1955的色域轉變","第7號以三個上下排列的色塊建立明確的層次；1955年的無題讓色面過渡更柔和。比較邊界的虛實與明度，就能理解抽象作品如何從面積的分配轉向色彩之間的相互滲透。"],
+ [10,9,"蒙德里安與席勒：直角與人體的折線","蒙德里安以正交格線和不對稱面積達成平衡；席勒以輪廓的轉折、局部的線條及大面積留白呈現人體結構。兩人都簡化畫面，但前者將再現化為幾何關係，後者保留姿態與身體的不安。"],
+ [27,28,"家庭記憶：蜘蛛與瑪麗安姨媽","蜘蛛以延伸的肢體、結構與空間象徵母親的修補及保護；里希特的家庭照片繪畫則以模糊削弱影像的確定性。知道姨媽後來遭受納粹迫害後，家庭照片的平靜表面便與歷史形成張力。這兩件作品都讓私人記憶透過非直接敘述的形式進入公共觀看。"],
+ [29,30,"神聖形象的移置","卡特蘭將人物與運輸箱並置，使展示和控制成為問題；傅丹重新鑄造殘缺的宗教雕像，使原先的禮拜物成為當代藝術物件。兩件作品都借用宗教圖像，但焦點轉向物件如何被安置、觀看及賦予權威。"]
+);
 const eras = [
   ["文藝復興與巴洛克","從衣服、光線與手勢讀宗教故事和社會身分。",[7,31,41]],
   ["二十世紀前半","席勒的輪廓、畢卡索的多重視角，以及蒙德里安的幾何，各自改變了畫面的觀看順序。",[8,10,35]],
@@ -47,8 +54,43 @@ const artistInfo = {
 "Jeff Koons":[1955,"當代雕塑與商品文化","將熟悉的大眾物件放大並以精密工業製程再造；鏡面材料把觀眾與展間納入作品的表面。"],
 "Thomas Ruff":[1958,"杜塞道夫攝影學派","從正面肖像延伸至媒體影像與數位圖像操作，研究影像如何被製造、流通及辨認。"]
 };
-const verifiedYears = {41:"約1562–1563",43:"1968"};
-for (const item of works) if (verifiedYears[item.id]) item.year = verifiedYears[item.id];
+// Confirmed or strongly matched against the numbered official tour;
+// descriptive titles remain for photographs without a confident match.
+const corrections={
+  2:{title:"兩支蠟燭"},
+  3:{title:"白焰之一"},
+  4:{title:"無題",year:"1955"},
+  5:{title:"第7號",year:"1951"},
+  6:{title:"裸女背像"},
+  7:{title:"耶穌受難",artist:"雅各布・科內利斯・范・奧斯特薩寧",en:"Jacob Cornelisz van Oostsanen"},
+  8:{title:"穿著藍袍的裸女背面站像",year:"1913"},
+  9:{title:"戴藍色頭帶的裸女坐像",year:"1912"},
+  10:{title:"構圖之二"},
+  13:{title:"吃橘子的人之二"},
+  14:{title:"謊言",artist:"毛里齊奧・卡特蘭",en:"Maurizio Cattelan"},
+  16:{title:"雙馬龍"},
+  17:{year:"2000–2001（系列）"},
+  18:{year:"2000–2001（系列）"},
+  // Photo 19 remains unidentified until visually matched to the label.
+  20:{year:"2000–2001（系列）"},
+  21:{year:"2000–2001（系列）"},
+  22:{title:"年輕男孩們"},
+  27:{title:"蜘蛛第2/6號版本",year:"1994"},
+  29:{title:"無題",artist:"毛里齊奧・卡特蘭",en:"Maurizio Cattelan"},
+  30:{title:"無題",artist:"傅丹",en:"Danh Vo",year:"2020"},
+  31:{title:"沉思中的抹大拉馬利亞"},
+  41:{year:"約1562–1563"},
+  43:{year:"1968"}
+};
+Object.assign(artistInfo,{
+ "Jacob Cornelisz van Oostsanen":[1472,"北方文藝復興","約1472年生。宗教敘事將多人物、遠景與象徵細節納入同一畫面；可對照文藝復興後期對人物姿態與空間的不同處理。"],
+ "Thomas Schütte":[1954,"當代雕塑","在人物模型、建築構想和大型鑄造雕塑之間工作，以扭曲、尺度與材質重新檢驗人體的再現。"],
+ "Maurizio Cattelan":[1960,"當代觀念藝術","透過寫實造型、荒謬情境和展示制度，揭露權威與藝術世界本身的矛盾。"],
+ "Danh Vo":[1975,"當代觀念藝術與裝置","以歷史物件、移置與重新組合處理殖民歷史、宗教及身分；物件原先的文化脈絡與新的展示方式同樣重要。"]
+});
+for(const item of works) if(corrections[item.id]) Object.assign(item,corrections[item.id]);
+for(const item of works) if(typeof item.related==="number"){const p=works[item.related-1];if(p){item.artist=p.artist;item.en=p.en;item.year=p.year;}}
+
 const parentId = item => typeof item.related === "number" && works[item.related-1] ? item.related : item.id;
 const root = item => works[parentId(item)-1];
 const birth = item => artistInfo[item.en]?.[0] ?? Infinity;
@@ -58,7 +100,7 @@ let orderedPhotos = [];
 function cardHTML(item, group) {
   const main = root(item);
   const others = group.filter(x=>x.id!==item.id);
-  return '<article class="work-card"><a class="card" href="#photo-'+item.id+'">'+picture(item.id)+'<span>'+[main.year||"創作年代待核",main.theme].join(" · ")+(saved.has(item.id)?" · 已收藏":"")+'</span><strong>'+main.title+'</strong></a>'+ (others.length?'<div class="view-links">其他視角 '+others.map(x=>'<a href="#photo-'+x.id+'">照片 '+label(x.id)+'</a>').join(" · ")+'</div>':'')+'</article>';
+  return '<article class="work-card"><a class="card" href="#photo-'+item.id+'">'+picture(item.id)+'<span>'+[main.artist||"作者待辨識",main.year||"創作年代待核",main.theme].join(" · ")+(saved.has(item.id)?" · 已收藏":"")+'</span><strong>'+main.title+'</strong></a>'+ (others.length?'<div class="view-links">其他視角 '+others.map(x=>'<a href="#photo-'+x.id+'">照片 '+label(x.id)+'</a>').join(" · ")+'</div>':'')+'</article>';
 }
 
 const $ = selector => document.querySelector(selector);
@@ -103,7 +145,7 @@ function render(){
  const cards=items=>items.map(item=>{const group=groups.get(parentId(item)).sort((a,b)=>a.id-b.id);orderedPhotos.push(item.id,...group.filter(x=>x.id!==item.id).map(x=>x.id));return cardHTML(item,group);}).join("");
  if(mode==="artist"){
   const sections=new Map();for(const item of reps){const key=item.artist||"作者待辨識";if(!sections.has(key))sections.set(key,[]);sections.get(key).push(item);}
-  $("#grid").innerHTML=[...sections].map(([name,items])=>{const en=items[0].en,info=artistInfo[en];return '<section class="artist-chapter"><header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p></div><div class="artist-era">'+(info?info[0]+' 年生 · '+info[1]:"作者與年代待館方標籤確認")+'</div></header>'+(info?'<p class="artist-intro">'+info[2]+'</p>':'')+'<div class="grid">'+cards(items)+'</div></section>';}).join("");
+  $("#grid").innerHTML=[...sections].map(([name,items])=>{const en=items[0].en,info=artistInfo[en];return '<section class="artist-chapter"><header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p></div><div class="artist-era">'+(info?(en==="Jacob Cornelisz van Oostsanen"?"約":"")+info[0]+' 年生 · '+info[1]:"作者與年代待館方標籤確認")+'</div></header>'+(info?'<p class="artist-intro">'+info[2]+'</p>':'')+'<div class="grid">'+cards(items)+'</div></section>';}).join("");
  }else{$("#grid").innerHTML='<div class="grid">'+cards(reps)+'</div>';}
 }
 $("#filters").addEventListener("submit", event => event.preventDefault());
