@@ -158,54 +158,62 @@ const unmatchedArtists={"Master of the Magdalene Legend":["抹大拉的馬利亞
 const noPhotoItems=Object.entries(unmatchedArtists).map(([en,[artist,title,point]])=>({artist,en,title,point}));
 const featuredArtists=[...new Map([...works.filter(x=>x.artist),...noPhotoItems].map(x=>[x.artist,x])).values()].sort((a,b)=>birth(a)-birth(b)||a.en.localeCompare(b.en));
 $("#artists").innerHTML = '<div class="artist-index"><button type="button" data-artist="">全部藝術家</button>'+featuredArtists.map(item=>'<button type="button" data-artist="'+item.artist+'">'+item.artist+' <small>'+(artistInfo[item.en]?.[0]||"")+'</small></button>').join("")+'<button type="button" data-artist="__unknown">作者待辨識</button></div>';
-$("#artists").addEventListener("click",event=>{
- const button=event.target.closest("button[data-artist]");if(!button)return;
- $("#query").value=button.dataset.artist==="__unknown"?"作者待辨識":button.dataset.artist;
- $("#theme").value="";$("#savedOnly").checked=false;$("#sort").value="artist";render();
-});
-function inlineWorkHTML(item,group){
- const main=root(item),data=workStudies[main.id],others=group.filter(x=>x.id!==item.id);
- return '<article class="artist-reader" id="art-'+main.id+'"><header><span class="period-years">本展作品 · '+(main.year||"年代待核")+' · '+main.theme+'</span><h4>'+main.title+'</h4></header><div class="reader-visual"><figure><a href="#photo-'+item.id+'">'+picture(item.id)+'</a><figcaption>展場照片 '+label(item.id)+' · 點擊查看大圖與收藏</figcaption></figure>'+(others.length?'<div class="view-links">其他視角 '+others.map(x=>'<a href="#photo-'+x.id+'">照片 '+label(x.id)+'</a>').join(" · ")+'</div>':'')+'</div><div class="reader-text">'+(data?'<section><h5>一、畫面細讀與技法</h5><p>'+data[1]+'</p></section><section><h5>二、藝術史脈絡與比較</h5><p>'+data[2]+'</p></section>':'<section><h5>觀看與辨識</h5><p>'+(main.note||"作品解析尚待核對；請以館方標籤確認作品資料。")+'</p></section>')+'<a href="#photo-'+item.id+'">開啟大圖與詳細資料 ↗</a></div></article>';
+$("#artists").addEventListener("click",event=>{const b=event.target.closest("button[data-artist]");if(!b)return;chooseArtist(b.dataset.artist==="__unknown"?"作者待辨識":b.dataset.artist);});
+function artistHash(entry){return "#artist-"+encodeURIComponent(entry.en||"unknown");}
+function artistEntry(name){return featuredArtists.find(x=>x.artist===name)||{artist:"作者待辨識",en:""};}
+function selectArtist(name){
+ $("#query").value=name;
+ $("#theme").value="";$("#savedOnly").checked=false;$("#sort").value="artist";
 }
 function chooseArtist(name){
- $("#query").value=name==="作者待辨識"?"作者待辨識":name;
- $("#theme").value="";$("#savedOnly").checked=false;$("#sort").value="artist";render();
+ const hash=name?artistHash(artistEntry(name)):"#gallery";
+ if(location.hash===hash){selectArtist(name);render();$("#gallery").scrollIntoView({block:"start"});}
+ else location.hash=hash;
+}
+function inlineWorkHTML(item,group){
+ const main=root(item),data=workStudies[main.id],others=group.filter(x=>x.id!==item.id);
+ const info=careerStudies[main.en],stage=info?.periods.find(p=>p[3].includes(main.id));
+ return '<article class="artist-reader" id="art-'+main.id+'"><header><span class="period-years">本展作品 · '+main.theme+'</span><h4>《'+main.title+'》</h4><p class="work-meta">'+(main.year||"創作年代待核")+'</p>'+(stage?'<p class="period-callout">創作分期｜'+stage[0]+' · '+stage[1]+'</p>':'')+'</header><div class="reader-visual"><figure><a href="#photo-'+item.id+'">'+picture(item.id)+'</a><figcaption>展場照片 '+label(item.id)+' · 點擊查看大圖</figcaption></figure>'+(others.length?'<div class="view-links">其他視角 '+others.map(x=>'<a href="#photo-'+x.id+'">照片 '+label(x.id)+'</a>').join(" · ")+'</div>':'')+'</div><div class="reader-text">'+(data?'<section><h5>一、畫面細讀與技法</h5><p>'+data[1]+'</p></section><section><h5>二、藝術史脈絡與比較</h5><p>'+data[2]+'</p></section>':'<section><h5>畫面觀察</h5><p>'+(main.note||"作品解析尚待核對；請以館方標籤確認作品資料。")+'</p></section>')+'<div class="reader-actions"><a href="#photo-'+item.id+'">大圖與收藏</a><button type="button" data-inline-save="'+item.id+'" aria-pressed="'+saved.has(item.id)+'">'+(saved.has(item.id)?"已收藏":"收藏")+'</button><button type="button" data-inline-review="'+item.id+'" aria-pressed="'+reviewed.has(item.id)+'">'+(reviewed.has(item.id)?"已複習":"標記複習")+'</button><a href="#art-'+main.id+'">分享本作品</a></div></div>'+(main.id===40&&typeof popeComparisonHTML==="function"?popeComparisonHTML():"")+'</article>';
 }
 function render(){
- const words=$("#query").value.toLowerCase().trim().split(/\s+/);
- const theme=$("#theme").value,only=$("#savedOnly").checked,mode=$("#sort").value;
- const list=works.filter(item=>{
-  const searchable=[item.title,item.artist||"作者待辨識",item.en,item.year,item.theme,item.id,label(item.id)].join(" ").toLowerCase();
-  return (!theme||item.theme===theme)&&(!only||saved.has(item.id))&&words.every(word=>searchable.includes(word));
- });
+ const words=$("#query").value.toLowerCase().trim().split(/\s+/),theme=$("#theme").value,only=$("#savedOnly").checked,mode=$("#sort").value;
+ const list=works.filter(item=>{const searchable=[item.title,item.artist||"作者待辨識",item.en,item.year,item.theme,item.id,label(item.id)].join(" ").toLowerCase();return (!theme||item.theme===theme)&&(!only||saved.has(item.id))&&words.every(word=>searchable.includes(word));});
  const groups=new Map();for(const item of list){const key=parentId(item);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);}
  const reps=[...groups.values()].map(group=>group.find(x=>x.id===parentId(x))||group[0]);
  const sortArtist=(a,b)=>birth(a)-birth(b)||a.en.localeCompare(b.en)||yearCompare(a,b);
  reps.sort(mode==="year"?yearCompare:mode==="photo"?(a,b)=>a.id-b.id:sortArtist);
- $("#results").textContent=list.length?reps.length+" 組作品照片 · "+list.length+" 張／共 "+works.length+" 張":"沒有符合條件的已配對照片；若為未配對藝術家，仍可閱讀其章節。";
+ $("#results").textContent=list.length?reps.length+" 組作品照片 · "+list.length+" 張／共 "+works.length+" 張":"沒有符合條件的已配對照片；未配對藝術家仍可閱讀其章節。";
  $("#progress").textContent="已複習 "+reviewed.size+"／"+works.length+" 張照片";
- for(const b of $("#artists").querySelectorAll("button[data-artist]")) b.setAttribute("aria-pressed",String((b.dataset.artist==="__unknown"?"作者待辨識":b.dataset.artist)===$("#query").value));
  orderedPhotos=[];
  const cards=(items,reading=false)=>items.map(item=>{const group=groups.get(parentId(item)).sort((a,b)=>a.id-b.id);orderedPhotos.push(item.id,...group.filter(x=>x.id!==item.id).map(x=>x.id));return reading?inlineWorkHTML(item,group):cardHTML(item,group);}).join("");
- if(mode==="artist"){
-  const sections=new Map();for(const item of reps){const key=item.artist||"作者待辨識";if(!sections.has(key))sections.set(key,[]);sections.get(key).push(item);}
-  for(const entry of noPhotoItems){if(!theme&&!only&&words.every(word=>[entry.artist,entry.en,entry.title].join(" ").toLowerCase().includes(word))&&!sections.has(entry.artist))sections.set(entry.artist,[]);}
-  const chapters=[...sections].sort(([an,a],[bn,b])=>{const x=a[0]||noPhotoItems.find(i=>i.artist===an),y=b[0]||noPhotoItems.find(i=>i.artist===bn);return birth(x)-birth(y)||x.en.localeCompare(y.en);});
-  const reading=chapters.length===1;
-  $("#grid").classList.toggle("artist-overview",!reading);
-  $("#grid").classList.toggle("artist-reading",reading);
-  $("#grid").innerHTML=chapters.map(([name,items])=>{
-   const entry=items[0]||noPhotoItems.find(i=>i.artist===name),en=entry.en,info=artistInfo[en];
-   const epoch=info?(en==="Jacob Cornelisz van Oostsanen"?"約":"")+info[0]+(["Artist of the Bruges School","Master of the Magdalene Legend"].includes(en)?" 年左右活躍 · ":" 年生 · ")+info[1]:"作者與年代待館方標籤確認";
-   const head='<header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p></div><div class="artist-era">'+epoch+'</div></header>';
-   const overview=reading?'<button class="artist-open" type="button" data-open-artist="">← 返回全部藝術家</button>':'<button class="artist-open" type="button" data-open-artist="'+name+'">閱讀藝術家專章 →</button>';
-   const exhibit=items.length?'<h4 class="section-label">本展作品</h4><div class="'+(reading?'work-reading-list':'grid')+'">'+cards(items,reading)+'</div>':'<h4 class="section-label">館方確認展品</h4><p>'+entry.title+'</p><p class="source-note">照片尚待配對 · <a href="'+officialGuide.find(p=>p.n===entry.point).url+'" target="_blank" rel="noopener">館方導覽點 '+entry.point+' ↗</a></p>';
-   const refs=reading&&typeof externalHTML==="function"?externalHTML(en):"";
-   return '<section class="artist-chapter">'+head+overview+(info?'<p class="artist-intro">'+info[2]+'</p>':'')+(reading?careerHTML(en):'')+exhibit+refs+'</section>';
-  }).join("");
- }else{$("#grid").classList.remove("artist-overview","artist-reading");$("#grid").innerHTML='<div class="grid">'+cards(reps)+'</div>';}
+ const sections=new Map();for(const item of reps){const key=item.artist||"作者待辨識";if(!sections.has(key))sections.set(key,[]);sections.get(key).push(item);}
+ for(const entry of noPhotoItems){if(!theme&&!only&&words.every(word=>[entry.artist,entry.en,entry.title].join(" ").toLowerCase().includes(word))&&!sections.has(entry.artist))sections.set(entry.artist,[]);}
+ const chapters=[...sections].sort(([an,a],[bn,b])=>{const x=a[0]||noPhotoItems.find(i=>i.artist===an),y=b[0]||noPhotoItems.find(i=>i.artist===bn);return birth(x)-birth(y)||x.en.localeCompare(y.en);});
+ const reading=mode==="artist"&&chapters.length===1&&!!$("#query").value.trim();
+ $("#gallery").classList.toggle("is-reading",reading);$("#grid").classList.toggle("artist-reading",reading);
+ $("#grid").classList.toggle("artist-overview",mode==="artist"&&!reading);
+ if(mode!=="artist"){$("#grid").innerHTML='<div class="grid">'+cards(reps)+'</div>';return;}
+ if(!reading){
+ $("#grid").innerHTML='<div class="artist-catalog">'+chapters.map(([name,items])=>{
+ const entry=items[0]||noPhotoItems.find(i=>i.artist===name),info=artistInfo[entry.en],thumb=items[0];
+ return '<a class="artist-index-card" href="'+artistHash(entry)+'">'+(thumb?'<div class="artist-cover">'+picture(thumb.id)+'</div>':'<div class="artist-cover no-photo">館方確認展品<br>照片待配對</div>')+'<div><h3>'+name+'</h3><p lang="en">'+entry.en+'</p><p class="period-years">'+(info?info[0]+(["Artist of the Bruges School","Master of the Magdalene Legend"].includes(entry.en)?" 年左右活躍":" 年生")+' · '+info[1]:"身分待核")+'</p><small>'+(items.length?items.length+' 組作品照片':'館方展品・待配對')+'</small></div></a>';
+ }).join("")+'</div>';return;
+ }
+ const [name,items]=chapters[0],entry=items[0]||noPhotoItems.find(i=>i.artist===name),en=entry.en,info=artistInfo[en];
+ const epoch=info?(en==="Jacob Cornelisz van Oostsanen"?"約":"")+info[0]+(["Artist of the Bruges School","Master of the Magdalene Legend"].includes(en)?" 年左右活躍 · ":" 年生 · ")+info[1]:"作者與年代待館方標籤確認";
+ const index=featuredArtists.findIndex(x=>x.artist===name),neighbor=(i,label)=>featuredArtists[i]?'<a href="'+artistHash(featuredArtists[i])+'">'+label+'<strong>'+featuredArtists[i].artist+'</strong></a>':'<span>'+label+'</span>';
+ const tocLink=(id,label)=>'<a href="#'+id+'" data-scroll-id="'+id+'">'+label+'</a>';
+ const exhibit=items.length?'<div class="work-reading-list">'+cards(items,true)+'</div>':'<p>'+entry.title+'</p><p class="source-note">照片尚待配對 · <a href="'+officialGuide.find(p=>p.n===entry.point).url+'" target="_blank" rel="noopener">館方導覽點 '+entry.point+' ↗</a></p>';
+ const refs=typeof externalHTML==="function"?externalHTML(en):"";
+ const topics=typeof deepComparisons!=="undefined"?deepComparisons.map((x,i)=>({x,i})).filter(({x})=>x.ids.some(id=>work(id).en===en)):[];
+ const footer='<div class="reader-nav">'+neighbor(index-1,"← 上一位藝術家")+'<a href="#gallery">返回藝術家索引</a>'+neighbor(index+1,"下一位藝術家 →")+'</div>';
+ $("#grid").innerHTML='<section class="artist-chapter"><a class="back-index" href="#gallery">← 返回藝術家索引</a><header class="artist-head"><div><h3>'+name+'</h3><p lang="en">'+en+'</p><p class="artist-era">'+epoch+'</p></div></header><div class="artist-reading-layout"><aside class="reading-aside"><p>本文目錄</p>'+tocLink("artistExhibits","本展作品細讀")+items.map(item=>tocLink("art-"+root(item).id,root(item).title)).join("")+tocLink("artistBio","生平與藝術脈絡")+(careerStudies[en]?tocLink("artistCareer","創作分期與代表作"):"")+(refs?tocLink("artistExternal","展外作品對照"):"")+(topics.length?tocLink("artistComparisons","延伸比較"):"")+'<div class="aside-nav">'+neighbor(index-1,"← 上一位")+neighbor(index+1,"下一位 →")+'<a href="#gallery">返回索引</a></div></aside><div class="artist-reading-content"><section id="artistExhibits" class="reader-section"><h4 class="section-label">本展作品細讀</h4>'+exhibit+'</section><section id="artistBio" class="reader-section"><h4>生平與藝術脈絡</h4><p>'+ (info?info[2]:"作者資料待核。")+'</p></section>'+(careerStudies[en]?'<div id="artistCareer" class="reader-section">'+careerHTML(en)+'</div>':"")+(refs?'<div id="artistExternal" class="reader-section">'+refs+'</div>':"")+(topics.length?'<section id="artistComparisons" class="reader-section"><h4>延伸閱讀｜作品比較</h4>'+topics.map(({x,i})=>'<a class="topic-link" href="#essay-'+(i+1)+'">'+x.title+' →</a>').join("")+'</section>':"")+footer+'</div></div></section>';
 }
-$("#grid").addEventListener("click",event=>{const b=event.target.closest("[data-open-artist]");if(!b)return;chooseArtist(b.dataset.openArtist);$("#grid").scrollIntoView({block:"start"});});
+$("#grid").addEventListener("click",event=>{
+ const btn=event.target.closest("[data-inline-save],[data-inline-review]");if(!btn)return;
+ const id=Number(btn.dataset.inlineSave||btn.dataset.inlineReview),isSave=btn.hasAttribute("data-inline-save"),set=isSave?saved:reviewed;
+ toggle(set,isSave?"scorpion-saved":"scorpion-reviewed",id);btn.setAttribute("aria-pressed",String(set.has(id)));btn.textContent=set.has(id)?(isSave?"已收藏":"已複習"):(isSave?"收藏":"標記複習");$("#progress").textContent="已複習 "+reviewed.size+"／"+works.length+" 張照片";
+});
 $("#filters").addEventListener("submit", event => event.preventDefault());
 $("#filters").addEventListener("input", render);
 $("#comparisons").innerHTML = comparisons.map(([a,b,title,note]) => '<article class="comparison" id="compare-'+a+'-'+b+'"><h3>' + title + '</h3><div class="pair"><a href="#photo-' + a + '">' + picture(a) + '<span>'+work(a).artist+'｜'+work(a).title+'</span></a><a href="#photo-' + b + '">' + picture(b) + '<span>'+work(b).artist+'｜'+work(b).title+'</span></a></div><p>' + note + '</p></article>').join("");
@@ -227,15 +235,28 @@ function updateActions() {
     $(button).setAttribute("aria-pressed", set.has(current));
   }
 }
-function route() {
-  const id = Number(location.hash.match(/^#photo-(\d+)$/)?.[1]);
-  if (!work(id)) {
-    if (viewer.open) {
-      viewer.close();
-      if (opener?.isConnected) opener.focus({preventScroll:true});
-    }
-    return;
-  }
+function showPage(page){
+ for(const section of document.querySelectorAll("main>section")) section.hidden=section.id!==page;
+ for(const a of document.querySelectorAll("nav a")){if(a.getAttribute("href")==="#"+page)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");}
+ document.body.classList.toggle("inner-page",page!=="about");
+}
+function route(){
+ const hash=location.hash;
+ const id=Number(hash.match(/^#photo-(\d+)$/)?.[1]);
+ if(!work(id)){
+  if(viewer.open){viewer.close();if(opener?.isConnected)opener.focus({preventScroll:true});}
+  const essay=hash.match(/^#essay-(\d+)$/),art=hash.match(/^#art-(\d+)$/),artist=hash.match(/^#artist-(.+)$/);
+  if(essay){showPage("compare");showComparisonEssay(Number(essay[1]));$("#compare").scrollIntoView({block:"start"});return;}
+  if(art&&work(Number(art[1]))){const item=root(work(Number(art[1])));selectArtist(item.artist||"作者待辨識");showPage("gallery");render();document.getElementById("art-"+item.id)?.scrollIntoView({block:"start"});return;}
+  if(artist){let en="";try{en=decodeURIComponent(artist[1]);}catch{} const x=featuredArtists.find(x=>x.en===en);selectArtist(x?x.artist:"作者待辨識");showPage("gallery");render();$("#gallery").scrollIntoView({block:"start"});return;}
+  const page=["about","gallery","compare","official","context","visit"].includes(hash.slice(1))?hash.slice(1):hash==="#top"?"about":"gallery";
+  showPage(page);
+  if(page==="gallery"){selectArtist("");render();}
+  if(page==="compare"){showComparisonEssay(0);}
+  if(hash&&hash!=="#top")document.getElementById(page)?.scrollIntoView({block:"start"});
+  return;
+ }
+  if(!document.querySelector("main>section:not([hidden])"))showPage("gallery");
   const item = work(id);
   current = id;
   $("#full").src = image(id);
@@ -245,6 +266,7 @@ function route() {
   $("#viewArtist").textContent = [item.artist,item.en,item.year].filter(Boolean).join(" · ") || "藝術家待查";
   $("#viewNote").textContent = item.note || "作品細讀待補；請以展場標籤確認題名、年代及媒材。";
   $("#workStudy").innerHTML=studyHTML(parentId(item));
+  $("#modalPrototype").innerHTML=parentId(item)===40&&typeof popeComparisonHTML==="function"?popeComparisonHTML():"";
   const info = artistInfo[item.en];
   $("#artistContext").innerHTML = info ? '<h3>藝術家脈絡</h3><p>'+info[1]+' · '+info[2]+'</p>' : "";
   $("#viewPrompt").textContent = prompts[themes.indexOf(item.theme)];
@@ -281,6 +303,9 @@ $("#save").onclick = () => { toggle(saved,"scorpion-saved",current); updateActio
 $("#review").onclick = () => { toggle(reviewed,"scorpion-reviewed",current); updateActions(); render(); };
 addEventListener("hashchange", route);
 render();
+if(typeof initReferenceStudies==="function")initReferenceStudies();
 route();
 
-if(typeof initReferenceStudies==='function')initReferenceStudies();
+
+
+document.addEventListener("click",event=>{const a=event.target.closest("[data-scroll-id]");if(!a)return;const id=a.dataset.scrollId;if(id.startsWith("art-"))return;event.preventDefault();document.getElementById(id)?.scrollIntoView({block:"start"});});
