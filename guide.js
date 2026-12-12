@@ -161,7 +161,9 @@ $("#artists").innerHTML = '<div class="artist-index"><button type="button" data-
 $("#artists").addEventListener("click",event=>{const b=event.target.closest("button[data-artist]");if(!b)return;chooseArtist(b.dataset.artist==="__unknown"?"作者待辨識":b.dataset.artist);});
 function artistHash(entry){return "#artist-"+encodeURIComponent(entry.en||"unknown");}
 function artistEntry(name){return featuredArtists.find(x=>x.artist===name)||{artist:"作者待辨識",en:""};}
+let selectedArtistName="";
 function selectArtist(name){
+ selectedArtistName=name;
  $("#query").value=name;
  $("#theme").value="";$("#savedOnly").checked=false;$("#sort").value="artist";
 }
@@ -177,7 +179,7 @@ function inlineWorkHTML(item,group){
 }
 function render(){
  const words=$("#query").value.toLowerCase().trim().split(/\s+/),theme=$("#theme").value,only=$("#savedOnly").checked,mode=$("#sort").value;
- const list=works.filter(item=>{const searchable=[item.title,item.artist||"作者待辨識",item.en,item.year,item.theme,item.id,label(item.id)].join(" ").toLowerCase();return (!theme||item.theme===theme)&&(!only||saved.has(item.id))&&words.every(word=>searchable.includes(word));});
+ const list=works.filter(item=>{if(selectedArtistName&&(item.artist||"作者待辨識")!==selectedArtistName)return false;const searchable=[item.title,item.artist||"作者待辨識",item.en,item.year,item.theme,item.id,label(item.id)].join(" ").toLowerCase();return (!theme||item.theme===theme)&&(!only||saved.has(item.id))&&words.every(word=>searchable.includes(word));});
  const groups=new Map();for(const item of list){const key=parentId(item);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);}
  const reps=[...groups.values()].map(group=>group.find(x=>x.id===parentId(x))||group[0]);
  const sortArtist=(a,b)=>birth(a)-birth(b)||a.en.localeCompare(b.en)||yearCompare(a,b);
@@ -187,7 +189,7 @@ function render(){
  orderedPhotos=[];
  const cards=(items,reading=false)=>items.map(item=>{const group=groups.get(parentId(item)).sort((a,b)=>a.id-b.id);orderedPhotos.push(item.id,...group.filter(x=>x.id!==item.id).map(x=>x.id));return reading?inlineWorkHTML(item,group):cardHTML(item,group);}).join("");
  const sections=new Map();for(const item of reps){const key=item.artist||"作者待辨識";if(!sections.has(key))sections.set(key,[]);sections.get(key).push(item);}
- for(const entry of noPhotoItems){if(!theme&&!only&&words.every(word=>[entry.artist,entry.en,entry.title].join(" ").toLowerCase().includes(word))&&!sections.has(entry.artist))sections.set(entry.artist,[]);}
+ for(const entry of noPhotoItems){if((!selectedArtistName||entry.artist===selectedArtistName)&&!theme&&!only&&words.every(word=>[entry.artist,entry.en,entry.title].join(" ").toLowerCase().includes(word))&&!sections.has(entry.artist))sections.set(entry.artist,[]);}
  const chapters=[...sections].sort(([an,a],[bn,b])=>{const x=a[0]||noPhotoItems.find(i=>i.artist===an),y=b[0]||noPhotoItems.find(i=>i.artist===bn);return birth(x)-birth(y)||x.en.localeCompare(y.en);});
  const reading=mode==="artist"&&chapters.length===1&&!!$("#query").value.trim();
  $("#gallery").classList.toggle("is-reading",reading);$("#grid").classList.toggle("artist-reading",reading);
@@ -256,7 +258,7 @@ function route(){
   if(hash&&hash!=="#top")document.getElementById(page)?.scrollIntoView({block:"start"});
   return;
  }
-  if(!document.querySelector("main>section:not([hidden])"))showPage("gallery");
+  if(!document.querySelector("main>section[hidden]")||!document.querySelector("main>section:not([hidden])"))showPage("gallery");
   const item = work(id);
   current = id;
   $("#full").src = image(id);
