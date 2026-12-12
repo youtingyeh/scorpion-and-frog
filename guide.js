@@ -163,12 +163,17 @@ const noPhotoItems=Object.entries(unmatchedArtists).map(([en,[artist,title,point
 const featuredArtists=[...new Map([...works.filter(x=>x.artist),...noPhotoItems].map(x=>[x.artist,x])).values()].sort((a,b)=>birth(a)-birth(b)||a.en.localeCompare(b.en));
 function portraitURL(p){return "https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(p.file.replace(/ /g,"_"))+"?width=120";}
 function artistPortraitHeader(en){const p=artistPortraits[en];if(!p)return "";return '<a class="reader-portrait" href="'+p.source+'" target="_blank" rel="noopener" title="'+p.type+' · '+(p.credit||en)+' · '+p.license+'"><img src="'+portraitURL(p)+'" width="64" height="64" decoding="async" referrerpolicy="no-referrer" alt="'+en+' '+p.type+'" onerror="this.parentElement.remove()"></a>';}
+function artistRelationsHTML(en){
+ const edges=artistRelations.filter(e=>e[0]===en||e[1]===en);if(!edges.length)return "";
+ const person=name=>{const item=featuredArtists.find(a=>a.en===name),label=item?item.artist:(relationChinese[name]||name);return item?'<a href="'+artistHash(item)+'">'+label+'</a>':'<span>'+label+' <small lang="en">'+name+'</small></span>';};
+ return '<section class="relationship-section"><h5>師承、影響與交流</h5><p class="source-note">只列有資料支持的關係；共同研究及策展對照不等同於師承。</p>'+edges.map(([a,b,type,body,url])=>'<article class="relation-record"><div class="relation-line">'+person(a)+'<span class="relation-type">'+type+'</span>'+person(b)+'</div><p>'+body+'</p><a class="source-note" href="'+url+'" target="_blank" rel="noopener">關係研究來源 ↗</a></article>').join("")+'</section>';
+}
 function artistBiographyHTML(en,info){
  const b=artistBios[en];if(!b)return '<p>'+(info?info[2]:"作者資料待核。")+'</p>';
  const research=artistVideoResearch[en]||[];
  const sections=[["生平與藝術訓練",b.bio],["創作方法與藝術史位置",b.method],["如何理解本次展品",b.exhibit]];
  const sources=careerStudies[en]?.source;
- return '<p class="bio-life">'+b.life+'</p><h5 class="bio-lead">'+b.title+'</h5>'+sections.map(([title,body],i)=>'<section class="bio-part"><h5>'+String(i+1).padStart(2,"0")+'｜'+title+'</h5><p>'+body+'</p></section>').join("")+(sources?'<p class="source-note"><a href="'+sources+'" target="_blank" rel="noopener">既有研究參考 ↗</a></p>':'')+research.map(r=>'<section class="bio-part research-part"><h5>延伸研究｜'+r.title+'</h5><p>'+r.body+'</p><p class="source-note">'+r.status+'</p><p class="research-sources">'+r.sources.map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+n+' ↗</a>').join(" · ")+'</p></section>').join("");
+ return '<p class="bio-life">'+b.life+'</p><h5 class="bio-lead">'+b.title+'</h5>'+sections.map(([title,body],i)=>'<section class="bio-part"><h5>'+String(i+1).padStart(2,"0")+'｜'+title+'</h5><p>'+body+'</p></section>').join("")+(sources?'<p class="source-note"><a href="'+sources+'" target="_blank" rel="noopener">既有研究參考 ↗</a></p>':'')+artistRelationsHTML(en)+research.map(r=>'<section class="bio-part research-part"><h5>延伸研究｜'+r.title+'</h5><p>'+r.body+'</p><p class="source-note">'+r.status+'</p><p class="research-sources">'+r.sources.map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+n+' ↗</a>').join(" · ")+'</p></section>').join("");
 }
 function artistHash(entry){return "#artist-"+encodeURIComponent(entry.en||"unknown");}
 function artistEntry(name){return featuredArtists.find(x=>x.artist===name)||{artist:"作者待辨識",en:""};}
