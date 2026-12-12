@@ -80,11 +80,12 @@ const corrections={
   5:{title:"第7號",year:"1951"},
   6:{title:"裸女背像"},
   7:{title:"耶穌受難",artist:"雅各布・科內利斯・范・奧斯特薩寧",en:"Jacob Cornelisz van Oostsanen"},
-  8:{title:"穿著藍袍的裸女背面站像",year:"1913"},
+  8:{title:"穿著藍袍的裸女背面站像（反面：裸女坐像）",year:"1913"},
   9:{title:"戴藍色頭帶的裸女坐像",year:"1912"},
   10:{title:"構圖之二"},
   13:{title:"吃橘子的人之二"},
   14:{title:"謊言",artist:"毛里齊奧・卡特蘭",en:"Maurizio Cattelan"},
+  15:{title:"男子頭像",year:"1971"},
   16:{title:"雙馬龍"},
   17:{year:"2000–2001（系列）"},
   18:{year:"2000–2001（系列）"},
@@ -113,7 +114,7 @@ Object.assign(artistInfo,{
 });
 for(const item of works) if(corrections[item.id]) Object.assign(item,corrections[item.id]);
 works[39].note="座椅的幾何框架與扭曲頭部形成張力；依館方導覽，畫中未呈現雙手。";
-for(const item of works) if(typeof item.related==="number"){const p=works[item.related-1];if(p){item.artist=p.artist;item.en=p.en;item.year=p.year;}}
+for(const item of works) if(typeof item.related==="number"){const p=works[item.related-1];if(p){item.artist=p.artist;item.en=p.en;item.year=p.year;item.title=p.title+"（其他視角）";}}
 
 // Expand content without requiring a modal for the artist's career.
 function careerHTML(en){
@@ -121,7 +122,7 @@ function careerHTML(en){
  const stageRefs=typeof careerReferences==="undefined"?[]:careerReferences.filter(x=>x.artist===en);
  return '<section class="career-block"><h4>創作時期與本展作品</h4><div class="career-periods">'+data.periods.map(([years,title,body,ids],j)=>{
  const refs=stageRefs.filter(x=>x.stage===j);
- return '<article class="career-stage'+(ids.length?' has-exhibit':'')+'"><span class="period-years">'+years+'</span><div><h5>'+title+'</h5><p>'+body+'</p>'+(ids.length?'<div class="stage-works"><strong>本展作品</strong> '+ids.map(id=>'<a href="#art-'+root(work(id)).id+'">'+work(id).title+'</a>').join(" · ")+'</div>':'')+(refs.length?'<div class="stage-references">'+refs.map(x=>'<article class="stage-reference">'+(x.img?'<a class="stage-reference-image" href="'+x.url+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'+x.img+'" alt="'+x.title+'" onerror="this.parentElement.remove()"></a>':'')+'<div><p class="source-note">展外代表作 · '+x.year+'</p><h6>'+x.title+'</h6><p>'+x.note+'</p><a href="'+x.url+'" target="_blank" rel="noopener">'+x.museum+'｜原始資料 ↗</a>'+(x.imageSource?' · <a href="'+x.imageSource+'" target="_blank" rel="noopener">圖像授權 ↗</a>':'')+'</div></article>').join("")+'</div>':'')+'</div></article>';
+ return '<article id="career-stage-'+j+'" class="career-stage'+(ids.length?' has-exhibit':'')+'"><span class="period-years">'+years+'</span><div><h5>'+title+'</h5><p>'+body+'</p>'+(ids.length?'<div class="stage-works"><strong>本展作品</strong> '+ids.map(id=>'<a href="#art-'+root(work(id)).id+'">'+work(id).title+'</a>').join(" · ")+'</div>':'')+(refs.length?'<div class="stage-references">'+refs.map(x=>'<article class="stage-reference">'+(x.img?'<a class="stage-reference-image" href="'+x.url+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'+x.img+'" alt="'+x.title+'" onerror="this.parentElement.remove()"></a>':'')+'<div><p class="source-note">展外代表作 · '+x.year+'</p><h6>'+x.title+'</h6><p>'+x.note+'</p><a href="'+x.url+'" target="_blank" rel="noopener">'+x.museum+'｜原始資料 ↗</a>'+(x.imageSource?' · <a href="'+x.imageSource+'" target="_blank" rel="noopener">圖像授權 ↗</a>':'')+'</div></article>').join("")+'</div>':'')+'</div></article>';
  }).join("")+'</div><p class="source-note">分期為本站整理，非藝術家或館方的固定分類。 <a href="'+data.source+'" target="_blank" rel="noopener">研究參考 ↗</a></p></section>';
 }
 function studyHTML(id){
@@ -173,7 +174,7 @@ function artistBiographyHTML(en,info){
  const research=artistVideoResearch[en]||[];
  const sections=[["生平與藝術訓練",b.bio],["創作方法與藝術史位置",b.method],["如何理解本次展品",b.exhibit]];
  const sources=careerStudies[en]?.source;
- return '<p class="bio-life">'+b.life+'</p><h5 class="bio-lead">'+b.title+'</h5>'+sections.map(([title,body],i)=>'<section class="bio-part"><h5>'+String(i+1).padStart(2,"0")+'｜'+title+'</h5><p>'+body+'</p></section>').join("")+(sources?'<p class="source-note"><a href="'+sources+'" target="_blank" rel="noopener">既有研究參考 ↗</a></p>':'')+artistRelationsHTML(en)+research.map(r=>'<section class="bio-part research-part"><h5>延伸研究｜'+r.title+'</h5><p>'+r.body+'</p><p class="source-note">'+r.status+'</p><p class="research-sources">'+r.sources.map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+n+' ↗</a>').join(" · ")+'</p></section>').join("");
+ return ' <h5 class="bio-lead">'+b.title+'</h5>'+sections.map(([title,body],i)=>'<section class="bio-part"><h5>'+title+'</h5><p>'+body+'</p></section>').join("")+(sources?'<p class="source-note"><a href="'+sources+'" target="_blank" rel="noopener">生涯研究參考 ↗</a></p>':'')+artistRelationsHTML(en)+research.map(r=>'<section class="bio-part research-part"><h5>'+r.title+'</h5><p>'+r.body+'</p><p class="source-note">'+r.status+'</p><p class="research-sources">'+r.sources.map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+n+' ↗</a>').join(" · ")+'</p></section>').join("");
 }
 function artistHash(entry){return "#artist-"+encodeURIComponent(entry.en||"unknown");}
 function artistEntry(name){return featuredArtists.find(x=>x.artist===name)||{artist:"作者待辨識",en:""};}
@@ -190,12 +191,12 @@ function chooseArtist(name){
 }
 function inlineWorkHTML(item,group){
  const main=root(item),data=workStudies[main.id],others=group.filter(x=>x.id!==item.id);
- const info=careerStudies[main.en],stage=info?.periods.find(p=>p[3].includes(main.id));
- return '<article class="artist-reader" id="art-'+main.id+'"><header><span class="period-years">本展作品 · '+main.theme+'</span><h4>《'+main.title+'》</h4><p class="work-meta">'+(main.year||"創作年代待核")+'</p>'+(stage?'<p class="period-callout">創作分期｜'+stage[0]+' · '+stage[1]+'</p>':'')+'</header><div class="reader-visual"><figure><a href="#photo-'+item.id+'">'+picture(item.id)+'</a><figcaption>展場照片 '+label(item.id)+' · 點擊查看大圖</figcaption></figure>'+(others.length?'<div class="view-links">其他視角 '+others.map(x=>'<a href="#photo-'+x.id+'">照片 '+label(x.id)+'</a>').join(" · ")+'</div>':'')+'</div><div class="reader-text">'+(data?'<section><h5>一、畫面細讀與技法</h5><p>'+data[1]+'</p></section><section><h5>二、藝術史脈絡與比較</h5><p>'+data[2]+'</p></section>':'<section><h5>畫面觀察</h5><p>'+(main.note||"作品解析尚待核對；請以館方標籤確認作品資料。")+'</p></section>')+'<div class="reader-actions"><a href="#photo-'+item.id+'">大圖與收藏</a><button type="button" data-inline-save="'+item.id+'" aria-pressed="'+saved.has(item.id)+'">'+(saved.has(item.id)?"已收藏":"收藏")+'</button><button type="button" data-inline-review="'+item.id+'" aria-pressed="'+reviewed.has(item.id)+'">'+(reviewed.has(item.id)?"已複習":"標記複習")+'</button><a href="#art-'+main.id+'">分享本作品</a></div></div>'+(main.id===40&&typeof popeComparisonHTML==="function"?popeComparisonHTML():additionalPrototypeHTML(main.id))+'</article>';
+ const info=careerStudies[main.en],stage=info?.periods.find(p=>p[3].includes(main.id)),points=officialGuide.filter(p=>p.ids.includes(main.id));
+ return '<article class="artist-reader" id="art-'+main.id+'"><header><span class="period-years">'+main.theme+'</span><h4>《'+main.title+'》</h4><p class="work-meta">'+(main.year||"創作年代待核")+'</p>'+(stage?'<p class="period-callout">創作分期｜'+stage[0]+' · '+stage[1]+'</p>':'')+'</header><div class="reader-visual"><figure><a href="#photo-'+item.id+'">'+picture(item.id)+'</a><figcaption>展場照片 '+label(item.id)+' · 點擊查看大圖</figcaption></figure>'+(others.length?'<div class="view-links">其他視角 '+others.map(x=>'<a href="#photo-'+x.id+'">照片 '+label(x.id)+'</a>').join(" · ")+'</div>':'')+'</div><div class="reader-text">'+(data?'<section><h5>畫面與技法</h5><p>'+data[1]+'</p></section><section><h5>藝術史與比較</h5><p>'+data[2]+'</p></section>':'<section><h5>畫面觀察</h5><p>'+(main.note||"作品解析尚待核對；請以館方標籤確認作品資料。")+'</p></section>')+(points.length?'<p class="work-source">'+points.map(p=>'<a href="'+p.url+'" target="_blank" rel="noopener">館方導覽 '+String(p.n).padStart(2,"0")+' ↗</a>').join(" · ")+'</p>':'')+'<div class="reader-actions"><a href="#photo-'+item.id+'">查看大圖</a><button type="button" data-inline-save="'+item.id+'" aria-pressed="'+saved.has(item.id)+'">'+(saved.has(item.id)?"已收藏":"收藏")+'</button><button type="button" data-inline-review="'+item.id+'" aria-pressed="'+reviewed.has(item.id)+'">'+(reviewed.has(item.id)?"已複習":"標記複習")+'</button><button type="button" data-share-art="'+main.id+'">複製作品連結</button></div></div>'+(main.id===40&&typeof popeComparisonHTML==="function"?popeComparisonHTML():additionalPrototypeHTML(main.id))+'</article>';
 }
 function render(){
- const words=$("#query").value.toLowerCase().trim().split(/\s+/),theme=$("#theme").value,only=$("#savedOnly").checked,mode=$("#sort").value;
- const list=works.filter(item=>{if(selectedArtistName&&(item.artist||"作者待辨識")!==selectedArtistName)return false;const searchable=[item.title,item.artist||"作者待辨識",item.en,item.year,item.theme,item.id,label(item.id)].join(" ").toLowerCase();return (!theme||item.theme===theme)&&(!only||saved.has(item.id))&&words.every(word=>searchable.includes(word));});
+ const words=$("#query").value.toLowerCase().trim().split(/\s+/).filter(Boolean),theme=$("#theme").value,only=$("#savedOnly").checked,mode=$("#sort").value;
+ const list=works.filter(item=>{if(selectedArtistName&&(item.artist||"作者待辨識")!==selectedArtistName)return false;const searchable=[item.title,item.artist||"作者待辨識",item.en,item.year,item.theme,item.id,label(item.id),artistInfo[item.en]?.[1],workStudies[parentId(item)]?.join(" ")].join(" ").toLowerCase();return (!theme||item.theme===theme)&&(!only||saved.has(item.id))&&words.every(word=>searchable.includes(word));});
  const groups=new Map();for(const item of list){const key=parentId(item);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);}
  const reps=[...groups.values()].map(group=>group.find(x=>x.id===parentId(x))||group[0]);
  const sortArtist=(a,b)=>birth(a)-birth(b)||a.en.localeCompare(b.en)||yearCompare(a,b);
@@ -207,13 +208,14 @@ function render(){
  const sections=new Map();for(const item of reps){const key=item.artist||"作者待辨識";if(!sections.has(key))sections.set(key,[]);sections.get(key).push(item);}
  for(const entry of noPhotoItems){if((!selectedArtistName||entry.artist===selectedArtistName)&&!theme&&!only&&words.every(word=>[entry.artist,entry.en,entry.title].join(" ").toLowerCase().includes(word))&&!sections.has(entry.artist))sections.set(entry.artist,[]);}
  const chapters=[...sections].sort(([an,a],[bn,b])=>{const x=a[0]||noPhotoItems.find(i=>i.artist===an),y=b[0]||noPhotoItems.find(i=>i.artist===bn);return birth(x)-birth(y)||x.en.localeCompare(y.en);});
- const reading=mode==="artist"&&chapters.length===1&&!!$("#query").value.trim();
+ const reading=mode==="artist"&&chapters.length===1&&!!selectedArtistName;
  $("#gallery").classList.toggle("is-reading",reading);$("#grid").classList.toggle("artist-reading",reading);
  $("#grid").classList.toggle("artist-overview",mode==="artist"&&!reading);
  if(mode!=="artist"){$("#grid").innerHTML='<div class="grid">'+cards(reps)+'</div>';return;}
  if(!reading){
+ if(!chapters.length){$("#grid").innerHTML='<p class="empty-state">找不到符合條件的作品或藝術家，請調整搜尋或篩選。</p>';return;}
  const ranges=[
-  ["15–17世紀｜文藝復興與巴洛克",x=>x<1800],
+  ["15–18世紀｜文藝復興與巴洛克",x=>x<1800],
   ["19世紀｜現代藝術的形成",x=>x>=1800&&x<1900],
   ["1900–1929年出生｜現代藝術與戰後藝術",x=>x>=1900&&x<1930],
   ["1930–1949年出生｜戰後世代",x=>x>=1930&&x<1950],
@@ -221,7 +223,7 @@ function render(){
   ["作者待辨識",x=>!Number.isFinite(x)]
  ];
  const portrait=entry=>{const p=artistPortraits[entry.en];if(!p)return "";const url=portraitURL(p);return '<img class="artist-portrait" width="32" height="32" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+url+'" alt="" title="'+entry.en+' · '+p.type+(p.credit?' · '+p.credit:'')+'" onerror="this.remove()">';};
- const card=([name,items])=>{const entry=items[0]||noPhotoItems.find(i=>i.artist===name),info=artistInfo[entry.en];return '<a class="artist-index-card" href="'+artistHash(entry)+'" title="'+[name,entry.en,info?info[0]:"",info?info[1]:""].filter(Boolean).join(" · ")+'">'+portrait(entry)+'<span class="artist-index-name">'+name+(entry.en?' <span lang="en">'+entry.en+'</span>':'')+'</span></a>';};
+ const card=([name,items])=>{const entry=items[0]||noPhotoItems.find(i=>i.artist===name),info=artistInfo[entry.en];return '<a class="artist-index-card" href="'+artistHash(entry)+'" title="'+[name,entry.en,info?info[0]:"",info?info[1]:""].filter(Boolean).join(" · ")+'">'+portrait(entry)+'<span class="artist-index-name"><strong>'+name+'</strong>'+(entry.en?'<span lang="en">'+entry.en+'</span>':'')+'</span></a>';};
  const bucket=range=>chapters.filter(([name,items])=>range[1](birth(items[0]||noPhotoItems.find(i=>i.artist===name))));
  $("#grid").innerHTML=ranges.map(range=>{const matches=bucket(range);return matches.length?'<section class="artist-index-group"><h3>'+range[0]+' · '+matches.length+' 位</h3><div class="artist-catalog">'+matches.map(card).join("")+'</div></section>':"";}).join("");
  $("#results").textContent=chapters.filter(([n])=>n!=="作者待辨識").length+" 位藝術家 · "+reps.length+" 組作品照片 · "+list.length+"／"+works.length+" 張";
@@ -238,13 +240,14 @@ function render(){
  $("#grid").innerHTML='<section class="artist-chapter"><a class="back-index" href="#gallery">← 返回藝術家索引</a><header class="artist-head">'+artistPortraitHeader(en)+'<div><h3>'+name+'</h3><p lang="en">'+en+'</p><p class="artist-era">'+(artistBios[en]?artistBios[en].life+" · "+(info?info[1]:""):epoch)+'</p></div></header><div class="artist-reading-layout"><aside class="reading-aside"><p>本文目錄</p>'+tocLink("artistExhibits","本展作品細讀")+items.map(item=>tocLink("art-"+root(item).id,root(item).title)).join("")+tocLink("artistBio","生平與藝術脈絡")+(careerStudies[en]?tocLink("artistCareer","創作分期與代表作"):"")+(refs?tocLink("artistExternal","展外作品對照"):"")+(topics.length?tocLink("artistComparisons","延伸比較"):"")+'<div class="aside-nav">'+neighbor(index-1,"← 上一位")+neighbor(index+1,"下一位 →")+'<a href="#gallery">返回索引</a></div></aside><div class="artist-reading-content"><section id="artistExhibits" class="reader-section"><h4 class="section-label">本展作品細讀</h4>'+exhibit+'</section><section id="artistBio" class="reader-section"><h4>生平與藝術脈絡</h4>'+artistBiographyHTML(en,info)+'</section>'+(careerStudies[en]?'<div id="artistCareer" class="reader-section">'+careerHTML(en)+'</div>':"")+(refs?'<div id="artistExternal" class="reader-section">'+refs+'</div>':"")+(topics.length?'<section id="artistComparisons" class="reader-section"><h4>延伸閱讀｜作品比較</h4>'+topics.map(({x,i})=>'<a class="topic-link" href="#essay-'+(i+1)+'">'+x.title+' →</a>').join("")+'</section>':"")+footer+'</div></div></section>';
 }
 $("#grid").addEventListener("click",event=>{
+ const share=event.target.closest("[data-share-art]");if(share){const url=new URL(location.href);url.hash="art-"+share.dataset.shareArt;url.search="";if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url.href).then(()=>{share.textContent="已複製";}).catch(()=>{share.textContent="請由網址列複製";location.hash=url.hash;});else{location.hash=url.hash;share.textContent="請由網址列複製";}return;}
  const btn=event.target.closest("[data-inline-save],[data-inline-review]");if(!btn)return;
  const id=Number(btn.dataset.inlineSave||btn.dataset.inlineReview),isSave=btn.hasAttribute("data-inline-save"),set=isSave?saved:reviewed;
  toggle(set,isSave?"scorpion-saved":"scorpion-reviewed",id);btn.setAttribute("aria-pressed",String(set.has(id)));btn.textContent=set.has(id)?(isSave?"已收藏":"已複習"):(isSave?"收藏":"標記複習");$("#progress").textContent="已複習 "+reviewed.size+"／"+works.length+" 張照片";
 });
 $("#filters").addEventListener("submit", event => event.preventDefault());
 $("#filters").addEventListener("input", e=>{if(e.target.id==="query")selectedArtistName="";render();});
-$("#comparisons").innerHTML = comparisons.map(([a,b,title,note]) => '<article class="comparison" id="compare-'+a+'-'+b+'"><h3>' + title + '</h3><div class="pair"><a href="#photo-' + a + '">' + picture(a) + '<span>'+work(a).artist+'｜'+work(a).title+'</span></a><a href="#photo-' + b + '">' + picture(b) + '<span>'+work(b).artist+'｜'+work(b).title+'</span></a></div><p>' + note + '</p></article>').join("");
+$("#comparisons").innerHTML = comparisons.filter(([a,b])=>!deepComparisons.some(d=>d.ids.includes(a)&&d.ids.includes(b))).map(([a,b,title,note]) => '<article class="comparison" id="compare-'+a+'-'+b+'"><h3>' + title + '</h3><div class="pair"><a href="#photo-' + a + '">' + picture(a) + '<span>'+work(a).artist+'｜'+work(a).title+'</span></a><a href="#photo-' + b + '">' + picture(b) + '<span>'+work(b).artist+'｜'+work(b).title+'</span></a></div><p>' + note + '</p></article>').join("");
 $("#officialPoints").innerHTML=officialGuide.map(p=>'<article class="official-point"><span class="period-years">導覽點 '+String(p.n).padStart(2,"0")+' · 展覽室 '+(p.room||'D')+'</span><h3>'+p.t+'</h3><p>'+p.names+'</p>'+(p.summary?'<p class="point-summary">'+p.summary+'</p>':'')+(p.ids.length?'':'<p class="source-note">館方確認展品，照片尚待配對。</p>')+'<div class="official-photos">'+p.ids.map(id=>'<a href="#photo-'+id+'">'+picture(id)+'<span>'+work(id).title+'</span></a>').join("")+'</div><a href="'+p.url+'" target="_blank" rel="noopener">館方原始導覽 ↗</a></article>').join("");
 const movementRelations=[["文藝復興與巴洛克","以光線、人體和宗教圖像建構敘事與身分。北方文藝復興與威尼斯畫派並非同一地區傳承；巴洛克則將光影、姿勢與情節張力加強。",[7,41,31],"歷史脈絡"],["分離派、表現主義與立體主義","克林姆的平面裝飾影響席勒，但席勒更重人體折角與留白；畢卡索則從不同視點重組形體。席勒與畢卡索的關係是技法對照，並非師徒。",[38,9,35],"影響與平行比較"],["立體主義與新造形主義","蒙德里安吸收立體主義對形式拆解的實驗，進而移除物件辨識，以正交結構與非對稱比例建立抽象秩序。",[35,10],"歷史影響"],["新造形主義與色域繪畫","蒙德里安的清晰格線、紐曼的色帶和羅斯科的柔化矩形各有不同的抽象理論，不能將後兩者簡化為蒙德里安的直接延伸。",[10,3,5],"跨流派比較"],["肖像傳統與戰後具象","培根引用委拉斯奎茲的教宗構圖；館方並置丁托列托，提供另一個權威肖像的歷史參照。里希特則以照片繪畫追問人物圖像的可信度。",[41,40,28],"引用與策展比較"],["普普藝術與當代影像","沃荷使用可重複的媒體圖像，魯夫處理低解析度來源，德曼以人造模型再製場景。三者共同挑戰影像原創性，但方法不同。",[23,17,45],"平行比較"],["雕塑、物件與觀念藝術","布爾喬亞讓空間及材料承載身體記憶；昆斯重作商品形象；卡特蘭和傅丹以展示、移置及材料轉換質疑制度。",[27,47,29,30],"跨媒材比較"],["風景與歷史記憶","常玉以屏風平面組織自然，巴塞利茲以倒置擾亂辨識，基弗讓歷史與物質進入風景。這是並列的觀看策略，並非線性演進。",[59,57,58],"策展比較"]];
 $("#movementRelations").innerHTML=movementRelations.map(([title,body,ids,type])=>'<article class="official-point"><span class="period-years">'+type+'</span><h3>'+title+'</h3><p>'+body+'</p><div class="official-photos">'+ids.map(id=>'<a href="#photo-'+id+'">'+picture(id)+'<span>'+work(id).artist+'｜'+work(id).title+'</span></a>').join("")+'</div></article>').join("");
@@ -276,7 +279,7 @@ function route(){
   const essay=hash.match(/^#essay-(\d+)$/),art=hash.match(/^#art-(\d+)$/),artist=hash.match(/^#artist-(.+)$/);
   if(essay){showPage("compare");showComparisonEssay(Number(essay[1]));$("#compare").scrollIntoView({block:"start"});return;}
   if(art&&work(Number(art[1]))){const item=root(work(Number(art[1])));selectArtist(item.artist||"作者待辨識");showPage("gallery");render();document.getElementById("art-"+item.id)?.scrollIntoView({block:"start"});return;}
-  if(artist){let en="";try{en=decodeURIComponent(artist[1]);}catch{} const x=featuredArtists.find(x=>x.en===en);selectArtist(x?x.artist:"作者待辨識");showPage("gallery");render();$("#gallery").scrollIntoView({block:"start"});return;}
+  if(artist){let en="";try{en=decodeURIComponent(artist[1]);}catch{} const x=featuredArtists.find(x=>x.en===en);selectArtist(x?x.artist:en==="unknown"?"作者待辨識":"");showPage("gallery");render();$("#gallery").scrollIntoView({block:"start"});return;}
   const page=["about","gallery","compare","official","context","visit"].includes(hash.slice(1))?hash.slice(1):hash==="#top"?"about":"gallery";
   showPage(page);
   if(page==="gallery"){selectArtist("");render();}
@@ -284,7 +287,7 @@ function route(){
   if(hash&&hash!=="#top")document.getElementById(page)?.scrollIntoView({block:"start"});
   return;
  }
-  if(!document.querySelector("main>section[hidden]")||!document.querySelector("main>section:not([hidden])"))showPage("gallery");
+  if(!document.querySelector("main>section[hidden]")||!document.querySelector("main>section:not([hidden])")){const target=root(work(id));selectArtist(target.artist||"作者待辨識");showPage("gallery");render();returnHash="#art-"+target.id;}
   const item = work(id);
   current = id;
   $("#full").src = image(id);
@@ -336,6 +339,6 @@ route();
 
 
 
-document.addEventListener("click",event=>{const a=event.target.closest("[data-scroll-id]");if(!a)return;const id=a.dataset.scrollId;if(id.startsWith("art-"))return;event.preventDefault();document.getElementById(id)?.scrollIntoView({block:"start"});});
+document.addEventListener("click",event=>{const a=event.target.closest("[data-scroll-id]");if(!a)return;const id=a.dataset.scrollId;event.preventDefault();document.getElementById(id)?.scrollIntoView({block:"start"});});
 
 const portraitSources=document.querySelector("#portraitSources");if(portraitSources){portraitSources.innerHTML=Object.entries(artistPortraits).map(([name,p])=>'<p><a href="'+p.source+'" target="_blank" rel="noopener">'+name+'｜'+p.type+'</a>'+ (p.credit?' · '+p.credit:'')+(p.license?' · '+p.license:' · 授權見原始圖檔頁')+' · 縮圖裁切顯示</p>').join("");}
