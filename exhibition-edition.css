@@ -34,3 +34,15 @@ h2,.artist-head h3,.compare-article-header h3,.official-point h3,.movement-headi
 @media(max-width:359px){.edition-mast nav a{font-size:.68rem}.edition-brand{font-size:.98rem}.cover-plates a{max-width:49%}.plate-controls button{width:40px;height:40px}.plate-controls{gap:.25rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media print{.edition-mast,.cover-plates,.edition-cover .primary{display:none!important}body>header.edition-cover{display:none!important}main{padding:0}}
+
+/* Shortcuts are chronological groups, not fabricated exhibition rooms. */
+.era-shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem;margin:1.2rem 0 1rem}
+.era-shortcuts button{--tile:#e0e4df;--tile-ink:#435a54;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:112px;padding:.85rem 1rem;border:0;border-radius:1px;background:var(--tile);color:var(--tile-ink);text-align:left;gap:.65rem;line-height:1.45}
+.era-shortcuts button:before,.era-shortcuts button:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.era-shortcuts button:before{width:76px;height:76px;border:1px solid currentColor;border-radius:50%;opacity:.20;right:-10px;bottom:-20px}
+.era-shortcuts button:after{width:70px;height:70px;border:1px solid currentColor;transform:rotate(-27deg);opacity:.18;right:16px;bottom:-30px}
+.era-shortcuts button[data-era="1"]{--tile:#e9dbcc;--tile-ink:#774b3e}.era-shortcuts button[data-era="2"]{--tile:#dce4e7;--tile-ink:#3c5961}.era-shortcuts button[data-era="3"]{--tile:#e3dfeb;--tile-ink:#504862}.era-shortcuts button[data-era="4"]{--tile:#e9e2ce;--tile-ink:#6b5736}
+.era-shortcuts button:hover{box-shadow:inset 0 -2px currentColor}.era-shortcuts button strong{font:550 clamp(.94rem,1.35vw,1.2rem)/1.4 var(--display);letter-spacing:.02em}.era-shortcuts button small{font-size:.75rem;color:inherit;max-width:100%;line-height:1.45;opacity:.9}.era-shortcuts button em{font:italic 1.15rem/1 Georgia,serif;opacity:.8}.artist-index-group{scroll-margin-top:calc(var(--nav-height) + 15px)}
+#gallery.is-reading>#eraShortcuts{display:none}
+@media(max-width:819px){.era-shortcuts{grid-template-columns:repeat(6,minmax(0,1fr));gap:.45rem;margin:.95rem 0}.era-shortcuts button{grid-column:span 2;min-height:93px;padding:.65rem .6rem;gap:.35rem}.era-shortcuts button:nth-child(-n+2){grid-column:span 3}.era-shortcuts button strong{font-size:.89rem}.era-shortcuts button small{font-size:.72rem}.era-shortcuts button em{font-size:.99rem}.artist-index-group{scroll-margin-top:12px}}
+@media(max-width:359px){.era-shortcuts button{padding:.5rem .4rem}.era-shortcuts button strong{font-size:.81rem}}
