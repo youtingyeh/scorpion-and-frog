@@ -71,11 +71,11 @@ function additionalPrototypeHTML(id){
 
 /* Scoped interactive studies; each control acts only on its own comparison. */
 function workLabHTML(id){
- if(id===57)return '<section class="inline-lab" data-study-lab="rotate"><div class="lab-copy"><h5>倒置與題材辨識</h5><p>將展場照片旋轉180度，再比較獵犬、天空與地面的重心。巴塞利茲自1969年以倒置方式作畫；旋轉僅為觀察示範，不是另一原作。</p><button type="button" data-study-rotate aria-pressed="false">旋轉180°</button><p class="source-note" data-study-status aria-live="polite">原展出方向</p></div><figure class="lab-visual"><img loading="lazy" src="images/75.jpg" alt="伊戈兒方向比較"><figcaption>互動示意 · 原作在上方</figcaption></figure></section>';
- if(id===28)return '<section class="inline-lab" data-study-lab="blur"><div class="lab-copy"><h5>模糊與影像資訊</h5><p>改變照片的額外模糊程度，觀察眼睛、衣服與背景邊界如何逐漸失去細節。這是數位示意，不是里希特的實際油畫製程，也不改變原作。</p><label>額外模糊程度 <input type="range" min="0" max="12" step="1" value="0" data-study-range="blur"><output data-study-output>0 px</output></label></div><figure class="lab-visual"><img loading="lazy" src="images/28.jpg" alt="瑪麗安姨媽數位模糊示意"><figcaption>互動示意 · 原作在上方</figcaption></figure></section>';
+ if(id===57)return "";
+ if(id===28)return "";
  return "";
 }
-function colorLabHTML(){return '<section class="inline-lab essay-lab" data-study-lab="color"><div class="lab-copy"><h5>色彩與構圖的視覺重心</h5><p>調低飽和度後，蒙德里安的幾何區塊仍由黑線與明度分開，羅斯科則更依賴色域交界、明度和比例。此為照片示意，不能代替原畫色彩。</p><label>照片色彩飽和度 <input type="range" min="0" max="100" value="100" data-study-range="color"><output data-study-output>100%</output></label></div><div class="pair lab-visual">'+picture(10)+picture(5)+'</div></section>';}
+function colorLabHTML(){return "";}
 document.addEventListener("input",e=>{const input=e.target.closest("[data-study-range]");if(!input)return;const lab=input.closest("[data-study-lab]");if(!lab)return;const amount=Number(input.value),kind=input.dataset.studyRange,out=lab.querySelector("[data-study-output]");for(const img of lab.querySelectorAll(".lab-visual img"))img.style.filter=kind==="blur"?"blur("+amount+"px)":"saturate("+amount+"%)";if(out)out.textContent=amount+(kind==="blur"?" px":"%");});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-study-rotate]");if(!b)return;const lab=b.closest("[data-study-lab]"),img=lab?.querySelector(".lab-visual img");if(!img)return;const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));img.style.transform=on?"rotate(180deg)":"";b.textContent=on?"恢復原方向":"旋轉180°";lab.querySelector("[data-study-status]").textContent=on?"旋轉比較方向":"原展出方向";});
 document.addEventListener("error",e=>{const img=e.target;if(!(img instanceof HTMLImageElement))return;if(img.closest(".essay-cover")&&img.src.startsWith("https://"))img.remove();},true);
