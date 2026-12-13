@@ -70,3 +70,13 @@ body>header.edition-cover{background:#202a32;padding-inline:var(--gutter)}
  body.inner-page>header.edition-cover{display:none!important}
  body.inner-page:has(#gallery:not([hidden]):not(.is-reading))>header.edition-cover{display:flex!important}
 }
+
+/* v24: intentionally text-led cover; no placeholders or private image access. */
+body>header.public-cover{background:#202a32;padding:0 var(--gutter)}
+.public-cover .cover-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,6vw,7rem);min-height:clamp(400px,32vw,520px);padding:clamp(2rem,4vw,4rem) 0}
+.public-cover .intro{width:auto;max-width:none}
+.public-cover-panel{min-width:0;border-top:1px solid #a3b1b2;border-bottom:1px solid #64777d;padding:1.3rem 0;color:#f7f4ed}
+.public-cover-overline{display:flex;align-items:center;gap:1rem;color:#e7d7c4;font-size:.9rem;letter-spacing:.08em}.public-cover-overline span{font:.72rem Georgia,serif;letter-spacing:.13em;color:#b7c2c4}
+.public-cover-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:1.15rem 0 1.35rem}.public-cover-stats>div+div{border-left:1px solid #596c74;padding-left:.8rem}.public-cover-stats b{display:block;font:400 clamp(2.1rem,3.9vw,4rem)/1.1 Georgia,serif;color:#f3e0cc}.public-cover-stats span{display:block;font-size:.82rem;color:#dce4e2;margin-top:.45rem}
+.public-cover-links{display:grid;gap:0}.public-cover-links a{display:flex;justify-content:space-between;gap:1rem;align-items:center;color:#f6f2ea;text-decoration:none;font-size:.9rem;border-top:1px solid #51636c;padding:.68rem .1rem;line-height:1.55}.public-cover-links a:hover{color:#e6ba9e}.public-cover-links a span{flex:none;color:#d3b39d}.public-cover-note{font-size:.76rem;color:#b7c2c4;margin:.75rem 0 0}
+@media(max-width:819px){body>header.public-cover{padding:0 var(--gutter)}.public-cover .cover-inner{display:grid;grid-template-columns:1fr;gap:1.2rem;min-height:0;padding:1.7rem 0 1.4rem}.public-cover .intro{padding:0;width:auto;max-width:none}.public-cover-panel{padding:.8rem 0}.public-cover-stats{margin:.8rem 0}.public-cover-stats b{font-size:2.25rem}.public-cover-links a{font-size:.84rem;padding:.65rem 0}.public-cover-overline{font-size:.82rem}.public-cover-overline span{font-size:.65rem}.public-cover-stats span{font-size:.75rem}}
