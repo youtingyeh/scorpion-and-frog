@@ -1,11 +1,3 @@
-/* Exhibition edition: cover image selection only. No research data changes. */
-(()=>{
- const ids=[42,10,27],image=document.getElementById("coverImage"),caption=document.getElementById("coverCaption"),number=document.getElementById("coverNumber");
- let position=0;
- function show(){const id=ids[position],item=work(id);image.src="artwork-unavailable.svg";caption.href="#art-"+id;caption.textContent=item.artist+"｜"+item.title+" · 作品導覽";number.textContent=String(position+1).padStart(2,"0")+" / "+String(ids.length).padStart(2,"0");}
- function step(delta){position=(position+delta+ids.length)%ids.length;show();}
- document.getElementById("coverPrev").addEventListener("click",()=>step(-1));document.getElementById("coverNext").addEventListener("click",()=>step(1));show();
-})();
 /* Present the existing chronological artist groupings as compact shortcuts. */
 (()=>{
  const shortcuts=document.getElementById("eraShortcuts"),grid=document.getElementById("grid");
